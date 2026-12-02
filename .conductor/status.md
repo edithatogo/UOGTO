@@ -471,3 +471,21 @@ Status: complete and remotely verified.
 - Issues #85-#88 are implemented as separate companion modules using the established `uogtox:` namespace contract.
 - Each pack has a worked example, SHACL constraints, deterministic competency query, and JSON-LD context coverage.
 - Local gates passed: semantic audit, `make build`, `make validate`, and `make test` (264 passed, 52 warnings).
+
+
+## 2026-12-02 — Read-only conflict observer adoption: required task record
+
+PR #150 adds the P8-pinned metadata observer and its bounded advisory proposal
+route. The [adoption receipt](../conductor/tracks/repository_maturity_20261108/merge-conflict-detector-adoption-20261202.md)
+records its scope, source identities and validation boundaries. The caller
+grants no branch write, merge, model execution, registry publication or semantic
+acceptance authority. MAT.01–MAT.06 and all existing scientific gates retain
+their current status.
+
+Root, the integration coordinator, assigned only this task's appended sections
+in the two `.conductor` ledgers. PR137 retains ownership of its existing and
+proposed ledger changes; PR128 retains its canonical-ledger and track-registry
+work. This addition preserves every prior byte against PR head
+`5521d8aa7b303c33dd08d9e48c0dc079c7de05c3` and does not modify either branch.
+It completes the observer task's required status/runlog documentation; actual
+updated-head native gates and receiving-main operation remain separate.
