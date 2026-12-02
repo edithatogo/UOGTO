@@ -19,11 +19,15 @@ It does not complete MAT.01–MAT.06 or any semantic/scientific acceptance gate.
   plan and `docs/governance/sole-developer-harness.md`.
 - All ten current open-PR file inventories were inspected. Neither new path
   was present or claimed.
-- PR137 owns `.conductor/status.md` and `.conductor/runlog.md` as well as the
-  canonical status/runlog. PR128 also owns canonical status/runlog and the
-  shared track registry. Those files remain unchanged. This separate receipt
-  preserves this task's evidence for later coordinated integration; it does not
-  claim that the shared-ledger update requirement has already been completed.
+- PR137 retains its changes to `.conductor/status.md`, `.conductor/runlog.md`
+  and the canonical status/runlog. PR128 retains the canonical ledgers and
+  shared track registry. On 2 December, root as integration coordinator assigned
+  only this observer task's appended sections in the two `.conductor` ledgers.
+  Fresh head/file observations confirmed those owners; every pre-existing byte
+  and other PR branch is preserved. The required task-specific shared-ledger
+  update is now present in [status](../../../.conductor/status.md) and
+  [runlog](../../../.conductor/runlog.md), fulfilling that AGENTS.md requirement.
+  No canonical ledger, track status or neighboring implementation is rewritten.
 
 ## Behavior and authority
 
@@ -50,7 +54,8 @@ merge, model execution, registry/publication action or semantic promotion.
 - [ ] Publish a reviewable PR while central-source qualification is pending;
   retain `Required Gate` and `validate` on its actual head. Merge only after
   central qualification and these required consumer gates pass.
-- [ ] Coordinate the shared status/runlog receipt with their current owners.
+- [x] Record root's narrow shared-file coordination and append this observer
+  task's status/runlog entries while preserving all prior content and owners.
 - [ ] Observe receiving-main execution after normal protected integration.
 
 The sole-developer harness permits local-check exceptions to be recorded in the
@@ -101,3 +106,19 @@ both immutable references matching, one read-only job and no inherited secrets.
 The shared provider adds bounded query-size recovery while retaining complete
 pagination and the existing request, time and byte limits. Fresh hosted checks
 on this resulting PR head and receiving-branch delivery remain required.
+
+## Required status/runlog correction
+
+PR #150 review identified that the earlier ownership deferral left an explicit
+AGENTS.md documentation requirement incomplete. This correction adds uniquely
+headed, append-only entries in `.conductor/status.md` and `.conductor/runlog.md`
+against PR head `5521d8aa7b303c33dd08d9e48c0dc079c7de05c3`. Root coordinates only
+these additions; PR137's prior and proposed text remains its own work.
+
+The caller remains byte-identical at P8. Ontology, SHACL, runtime, tests,
+dependencies, publishing and native gates are unchanged. The existing
+453-pass/1-skip test receipt above is reused only for unchanged runtime/test
+inputs; it is not a fresh whole-suite run on these documentation bytes. A fresh
+`make validate` and focused documentation integrity checks are recorded in the
+appended runlog before handoff. Required hosted checks must qualify the eventual
+updated PR head, and receiving-main operation remains separately pending.

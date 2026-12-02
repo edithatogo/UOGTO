@@ -995,3 +995,36 @@ Post-commit provenance refresh:
 - Implemented health economics/HTA, medical decision modelling, safety systems, and genomic policy companion ontology modules for issues #85-#88.
 - Added four worked examples, applied-pack SHACL constraints, CQ17-CQ20 with expected bindings, JSON-LD context coverage, and regression tests.
 - Full validation passed with 264 tests and 52 dependency deprecation warnings; review found no actionable defects and the track was archived.
+
+
+## 2026-12-02 — Read-only conflict observer: status/runlog requirement
+
+- Addressed the PR #150 review finding that the earlier ownership deferral
+  omitted the AGENTS.md-required `.conductor/status.md` and `.conductor/runlog.md`
+  entries. Added only uniquely headed observer sections and corrected the
+  [scoped adoption record](../conductor/tracks/repository_maturity_20261108/merge-conflict-detector-adoption-20261202.md).
+- Prepared from exact PR head `5521d8aa7b303c33dd08d9e48c0dc079c7de05c3`, tree
+  `55ef17ec0f58eaec65720c14359695f84ea9bcb9`, based on main
+  `75f4158ddc9a488b97f63d7c8fdcdd5d39803afc`. Current main and all 11 open PR heads
+  were re-read. The ten neighboring heads matched the saved file inventories;
+  fresh PR128/137/150 file reads confirmed the exact shared-file overlap.
+- Root is integration coordinator for this bounded append. PR137's original
+  and proposed `.conductor` text and PR128's canonical-ledger/registry work
+  remain owned by those lanes. Both original ledger byte prefixes are retained.
+  No PR branch, canonical ledger, task state or other implementation is changed.
+- The caller remains unchanged at standards receiving pin
+  `815472862ddc38564816363f1d7d98a9a83306dd`, source
+  `521a9fdce31ffec7995f66caf545c18e4e472024`. Ontology, shapes, runtime, tests,
+  dependency and publishing inputs are unchanged. The existing local test
+  receipt (453 passed, 1 existing skip) is reused only for those unchanged
+  inputs; this is not a fresh whole-suite claim for the documentation update.
+- Fresh `make validate` passed using the existing qualified CPython 3.15.2
+  environment selected through Make's `PYTHON` override. No environment or
+  dependency was replaced. Its log SHA256 is
+  `027d77c44340542fe3a0f6fd095ef13eb1477b3146d8f1cab80d78b1e65fa3fd`.
+  Focused original-prefix, new-link, exact three-document scope and
+  `git diff --check` verification passed. The previous full-test receipt is
+  retained as unchanged-input evidence; the whole suite was not repeated.
+- The final updated PR head still requires native `Required Gate` and `validate`
+  checks. Receiving-main observer operation and external publication or
+  scientific acceptance remain separate gates; this entry grants no authority.
