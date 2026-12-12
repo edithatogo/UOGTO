@@ -25,6 +25,15 @@ while OCS.09 broadens discovery. The twenty-source audit is not a scope limit.
 - Acceptance: Retrieve a permitted artefact or record paper-only/inaccessible status; inspect concepts rather than asserting a merge.
 - Execution: coding agent; split into a linked leaf if more than five authored files or a second independently testable behavior is needed. Generated derivatives are listed separately.
 
+
+**2026-11-18 bounded OCS.02 evidence increment (not a leaf completion):**
+The 2013 ECGBL conference abstract/contents and a 2018 publisher follow-up
+are independently corroborated in `docs/research/gto-predecessor-evidence-20261118.json`
+and `gto-predecessor-assessment-20261118.md`. The complete 2013 paper and standalone
+formal ontology remain unacquired; rights, original concepts and citation chaining
+are pending. The original OCS.02 checkbox remains unchecked. Focused provenance
+negative tests: `tests/test_gto_predecessor_evidence.py`.
+
 ## [ ] OCS.03 — Chart videogame vocabularies and formal game languages separately
 
 - Depends on: OCS.01.
@@ -73,6 +82,16 @@ while OCS.09 broadens discovery. The twenty-source audit is not a scope limit.
 - Outputs: dated query/export manifest; screened/deduplicated source register; acquisition manifest; search/gap report (future).
 - Acceptance: all existing seeds and newly discovered candidates have a disposition; all prespecified routes have results or access limits; backward/forward citation rounds and rerun cutoff are logged; source/artifact/version identities, hashes and unresolved aliases are retained. No fixed twenty-source ceiling or universal absence inference.
 - Execution: coding/research agent; split into linked leaves by independent source family or acquisition batch if more than five authored files are required.
+
+**2026-11-18 bounded OCS.09/11 candidate (not leaf completion):** The
+Amaral–Porello–Sales–Guizzardi (2021) OntoUML value/risk and game-theory
+paper was identified after the frozen 60-seed register. Its DOI, indexed
+source text, construct comparison, rights limitations and unacquired OWL
+status are recorded in `docs/research/ontouml-value-risk-candidate-20261118.json`
+and `docs/research/ontouml-value-risk-comparison-20261118.md`.
+Keep OCS.09, OCS.10 and OCS.11 pending; do not alter the 8 November
+historical denominator. Dedicated negative status tests are in
+`tests/test_ontouml_value_risk_candidate.py`.
 
 ## [ ] OCS.10 — Complete source attribution and concept/claim support appraisal
 
