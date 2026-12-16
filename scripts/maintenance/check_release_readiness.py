@@ -14,14 +14,15 @@ from scripts.maintenance import (
     check_publishing_metadata,
     check_registry_links,
     package_release_assets,
+    release_metadata,
 )
 
 
-EXPECTED_RELEASE_TAG = "v1.0.0"
-EXPECTED_VERSION = "1.0.0"
+EXPECTED_RELEASE_TAG = release_metadata.release_tag()
+EXPECTED_VERSION = release_metadata.current_version()
 EXPECTED_PAGES_URL = "https://edithatogo.github.io/UOGTO/"
-EXPECTED_RELEASE_URL = "https://github.com/edithatogo/UOGTO/releases/tag/v1.0.0"
-EXPECTED_RELEASE_ASSET_BASE = "https://github.com/edithatogo/UOGTO/releases/download/v1.0.0/"
+EXPECTED_RELEASE_URL = release_metadata.release_url()
+EXPECTED_RELEASE_ASSET_BASE = release_metadata.release_asset_base()
 EXPECTED_RELEASE_ASSETS = set(package_release_assets.REQUIRED_RELEASE_ASSETS) | {
     "release-assets-manifest.json",
     "SHA256SUMS",
@@ -53,7 +54,7 @@ def load_release_manifest() -> dict:
 def check_release_manifest() -> None:
     manifest = load_release_manifest()
     if manifest.get("version") != EXPECTED_VERSION:
-        raise AssertionError("Release asset manifest version must be 1.0.0")
+        raise AssertionError("Release asset manifest version must match pyproject.toml")
 
     manifest_assets = {asset.get("name") for asset in manifest.get("assets", [])}
     missing_manifest_assets = sorted(set(package_release_assets.REQUIRED_RELEASE_ASSETS) - manifest_assets)
@@ -159,7 +160,16 @@ def check_release_workflow() -> None:
 
 
 def check_release_notes() -> None:
-    release_notes = read_text("docs/releases/v1.0.md")
+    release_notes = release_metadata.release_notes_path().read_text(encoding="utf-8")
+    current_dois = release_metadata.current_release_dois()
+    if current_dois:
+        if check_doi_status.has_doi_placeholder(release_notes):
+            raise AssertionError("Current release notes retain a DOI placeholder after DOI recording")
+        for doi in current_dois:
+            if f"Zenodo DOI: <https://doi.org/{doi}>" not in release_notes:
+                raise AssertionError("Current release notes must identify the current citation DOI")
+    elif not check_doi_status.has_doi_placeholder(release_notes):
+        raise AssertionError("Current release notes must retain a DOI placeholder until DOI recording")
     required_fragments = [
         EXPECTED_RELEASE_TAG,
         EXPECTED_PAGES_URL,
@@ -176,7 +186,7 @@ def check_release_notes() -> None:
         "python scripts/maintenance/build_publication_status.py",
         "python scripts/maintenance/package_release_assets.py",
         "make release-preflight",
-        "Zenodo DOI: <https://doi.org/10.5281/zenodo.20796937>",
+        "Zenodo DOI:",
         "LOV submission issue: <https://github.com/pyvandenbussche/lov/issues/83>",
         "OLS indexing issue: <https://github.com/EBISPOT/ols4/issues/1305>",
         "extended-registry-handoff.json",
@@ -187,6 +197,8 @@ def check_release_notes() -> None:
 
 
 def check_registry_packets(*, require_published: bool = False) -> None:
+    # These dated submissions remain evidence for the historical release.
+    # Generated handoffs separately identify the current release and its DOI.
     registry_text = check_registry_links.read_registry_text()
     check_registry_links.check_required_urls(registry_text)
 
@@ -197,16 +209,17 @@ def check_registry_packets(*, require_published: bool = False) -> None:
         text = read_text(relative_path)
         for fragment in [
             EXPECTED_PAGES_URL,
-            EXPECTED_RELEASE_URL,
-            EXPECTED_RELEASE_ASSET_BASE + "uogto.ttl",
-            EXPECTED_RELEASE_ASSET_BASE + "uogto-shapes.ttl",
-            EXPECTED_RELEASE_ASSET_BASE + "registry-handoff.json",
+            release_metadata.HISTORICAL_RELEASE_URL,
+            release_metadata.HISTORICAL_ASSET_BASE + "uogto.ttl",
+            release_metadata.HISTORICAL_ASSET_BASE + "uogto-shapes.ttl",
+            release_metadata.HISTORICAL_ASSET_BASE + "registry-handoff.json",
             "DOI: <https://doi.org/10.5281/zenodo.20796937>",
         ]:
             if fragment not in text:
                 raise AssertionError(f"{relative_path} missing fragment: {fragment}")
 
     if require_published:
+        check_doi_status.check_local_doi_state(require_doi=True)
         pending = [marker for marker in PENDING_EXTERNAL_MARKERS if marker in registry_text]
         if pending:
             raise AssertionError(
@@ -230,7 +243,7 @@ def check_local_release_readiness(*, require_published: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Validate local UOGTO v1.0 release readiness.")
+    parser = argparse.ArgumentParser(description="Validate local UOGTO release readiness.")
     parser.add_argument(
         "--require-published",
         action="store_true",

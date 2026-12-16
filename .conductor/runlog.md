@@ -1028,3 +1028,45 @@ Post-commit provenance refresh:
 - The final updated PR head still requires native `Required Gate` and `validate`
   checks. Receiving-main observer operation and external publication or
   scientific acceptance remain separate gates; this entry grants no authority.
+
+
+## 2026-12-17 — PR #103 current-release qualification
+
+- Reproduced the two original publishing/readiness failures at PR head
+  `89bbaca56029e61c2f813bb152125faf68deb4c4`. The candidate had package/manifest/
+  Zenodo version 1.1.0 but citation, ontology, packager and handoffs still
+  identified 1.0.0. Updating only the old assertion would hide that disagreement.
+- Aligned current metadata and added version-specific candidate notes. Shared
+  release identity now validates package/manifest agreement and supplies current
+  asset URLs. Current DOI discovery uses citation metadata and version-matching
+  Zenodo records; a historical DOI cannot satisfy live current-release checks.
+- Retained all dated v1.0 and registry records. Current registry submission dates
+  and URLs remain empty until current-version evidence exists. New DOI recording
+  updates only the active citation, Zenodo metadata and release notes. A source
+  comparison checked 136 historical, contract, paper, shape, example, instruction
+  and workflow files against the starting head: all were byte-identical.
+- Completed `make all` with the declared CPython 3.15.2 runtime and an external
+  pytest temporary directory: build, ontology validation, 463 passing tests,
+  one existing local arXiv-artifact skip and populated-module coverage checks.
+  The 24,707 warnings come from existing RDFLib deprecations. An earlier run was
+  interrupted by a workspace restart and is not counted as a completed run.
+- Completed `make publishing-metadata registry-links release-preflight` and
+  `python scripts/maintenance/audit_semantics.py`. The generated asset manifest
+  reports 1.1.0 and all five listed SHA256 values match the generated files.
+  `check_release_readiness.py --require-published` correctly exits nonzero while
+  the current DOI is absent. Candidate preflight does not claim publication.
+- Completed full-gate log SHA256:
+  `d8c3dac589b715d315fb2efd5a30c84ecf36560623d3b278c90a12b7d99ed760`.
+  Release-preflight log SHA256:
+  `2372a72b692d42a4ae0b1fc9576e21a0975875dddec92b977d698c13d408ea93`.
+  Semantic-audit log SHA256:
+  `27822da8060a7e449774f754f4fc4b815863c533345069137984faf148208280`.
+- Independent read-only source review found no blocking issue in the identity,
+  DOI isolation, current handoff/readiness or eight transition regressions. That
+  review did not execute the suites and is separate from the results above.
+- Hosted validation for the resulting commit remains required, including native
+  Paignia, manuscript/PDF and strict arXiv checks. No thresholds, workflow gates,
+  historical receipts, source/licensing dispositions or scientific acceptance
+  were relaxed. Release Metadata Gate still requires the expected annotated,
+  verified signed tag and configured tagger identity; release publication and
+  registry follow-through remain distinct from this local candidate result.

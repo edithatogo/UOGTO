@@ -1,23 +1,31 @@
 import os
 import sys
 import unittest
+from unittest import mock
 
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from scripts.maintenance import check_doi_status
+from scripts.maintenance import check_doi_status, release_metadata
 
 
 class TestDoiStatus(unittest.TestCase):
-    def test_local_docs_track_recorded_doi(self):
-        dois = check_doi_status.check_local_doi_state()
-        self.assertIn("10.5281/zenodo.20796937", dois)
+    def setUp(self):
+        candidate_dois = mock.patch.object(release_metadata, "current_release_dois", return_value=[])
+        candidate_dois.start()
+        self.addCleanup(candidate_dois.stop)
 
-    def test_require_doi_rejects_placeholders(self):
+    def test_current_release_does_not_inherit_historical_doi(self):
+        dois = check_doi_status.check_local_doi_state()
+        self.assertEqual(dois, [])
         self.assertIn(
             "10.5281/zenodo.20796937",
-            check_doi_status.check_local_doi_state(require_doi=True),
+            check_doi_status.extract_dois_from_docs(check_doi_status.read_doi_docs()),
         )
+
+    def test_require_doi_rejects_placeholders(self):
+        with self.assertRaisesRegex(AssertionError, "current release"):
+            check_doi_status.check_local_doi_state(require_doi=True)
 
     def test_extracts_doi_tokens(self):
         text = "DOI: `10.5281/zenodo.12345` and <https://doi.org/10.5281/zenodo.67890>."
@@ -80,14 +88,19 @@ class TestDoiStatus(unittest.TestCase):
                     "metadata": {
                         "title": "Universal Open Game Theory Ontology (UOGTO)",
                         "doi": "10.5281/zenodo.20796937",
+                        "version": release_metadata.current_version(),
                     }
                 }
 
             check_doi_status.fetch_json = fake_fetch
-            self.assertEqual(
-                check_doi_status.check_live_zenodo(require_doi=True),
-                ["10.5281/zenodo.20796937"],
-            )
+            with mock.patch.object(
+                check_doi_status.release_metadata, "current_release_dois",
+                return_value=["10.5281/zenodo.20796937"],
+            ):
+                self.assertEqual(
+                    check_doi_status.check_live_zenodo(require_doi=True),
+                    ["10.5281/zenodo.20796937"],
+                )
         finally:
             check_doi_status.fetch_json = original_fetch
 

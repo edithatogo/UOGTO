@@ -2,6 +2,7 @@ import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -24,7 +25,7 @@ class TestReleaseReadiness(unittest.TestCase):
             path = dist / asset
             if not path.exists():
                 path.write_text(f"test fixture for {asset}\n", encoding="utf-8")
-        package_release_assets.write_release_manifest(dist, "1.0.0")
+        package_release_assets.write_release_manifest(dist, check_release_readiness.EXPECTED_VERSION)
         build_registry_handoff.write_handoff(
             dist / "registry-handoff.json",
             build_registry_handoff.build_registry_handoff(),
@@ -86,8 +87,15 @@ class TestReleaseReadiness(unittest.TestCase):
     def test_registry_packets_track_external_placeholders(self):
         check_release_readiness.check_registry_packets()
 
-    def test_published_mode_allows_resolved_w3id_state(self):
-        check_release_readiness.check_registry_packets(require_published=True)
+    def test_published_mode_rejects_missing_current_release_doi(self):
+        with mock.patch.object(check_release_readiness.release_metadata, "current_release_dois", return_value=[]):
+            with self.assertRaisesRegex(AssertionError, "current release"):
+                check_release_readiness.check_registry_packets(require_published=True)
+
+    def test_manifest_rejects_historical_version_for_current_release(self):
+        with mock.patch.object(check_release_readiness, "load_release_manifest", return_value={"version": "1.0.0"}):
+            with self.assertRaisesRegex(AssertionError, "match pyproject"):
+                check_release_readiness.check_release_manifest()
 
 
 if __name__ == "__main__":

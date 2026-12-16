@@ -489,3 +489,21 @@ work. This addition preserves every prior byte against PR head
 `5521d8aa7b303c33dd08d9e48c0dc079c7de05c3` and does not modify either branch.
 It completes the observer task's required status/runlog documentation; actual
 updated-head native gates and receiving-main operation remain separate.
+
+
+## 2026-12-17 — v1.1.0 release candidate identity
+
+PR #103 now aligns the package and Release Please version with the citation,
+Zenodo metadata, primary ontology version, generated assets and current handoffs.
+The release tools derive the active version from `pyproject.toml` and reject
+manifest, citation, ontology, DOI identity and asset-version disagreement.
+Dated v1.0 publication and registry records remain historical evidence; the
+current candidate has no recorded DOI and claims no current registry submission.
+
+Local `make all` passed on CPython 3.15.2: 463 tests passed and one existing
+arXiv-artifact test was skipped. Publishing metadata, registry links, semantic
+audit and regenerated release preflight passed. Eight transition regressions
+exercise version drift, historical DOI isolation, current live checks and
+preservation of dated records. Hosted Required Gate, native Paignia and
+publisher qualification remain required. Signed-tag verification and subsequent
+Zenodo/publication actions retain their existing gates.
