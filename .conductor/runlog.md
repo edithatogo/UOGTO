@@ -1030,6 +1030,19 @@ Post-commit provenance refresh:
   scientific acceptance remain separate gates; this entry grants no authority.
 
 
+## 2026-12-17 — PR #152 artifact uploader qualification
+
+- Updated the two existing arXiv/required-gate workflow assertions from
+  `actions/upload-artifact@v4` to the proposed `@v7`. Artifact names, retained
+  files, failure-on-missing behavior and the existing publication gates remain
+  intact; v7's default archive mode preserves the multi-file bundle contract.
+- The original current-head run passed 452 tests and skipped one existing
+  artifact-dependent test; only these two stale version assertions failed.
+  Fresh native `validate` and `Required Gate` runs, plus actual artifact upload
+  results, remain required. The disconnected local environment supplied no new
+  test result. This repair does not authorize manuscript submission or release.
+
+
 ## 2026-12-17 — PR #153 Java/WIDOCO execution coverage
 
 - Added a path-scoped pull-request trigger to the existing WIDOCO workflow so
@@ -1041,3 +1054,17 @@ Post-commit provenance refresh:
 - The original five PR checks passed but did not run this workflow. The new
   build and current-head required checks are pending; no WIDOCO execution,
   deployment or scientific acceptance is claimed before their results exist.
+
+
+## 2026-12-17 — Receiving-main qualification receipts
+
+- PR #152 merged as `e30e9e3aa31b83bc0971aadf12b5dfcdbf308b03` after all six
+  checks passed. Both uploaded artifact archives were downloaded and their
+  contents and SHA-256 digests verified. Native Python 3.15.2 validation and
+  the full test suite passed: 454 passed, one existing skip.
+- PR #153 head `6e0a0f02715d6166393635c7da2aa8e701dcc529` completed the real
+  Java 17/WIDOCO 1.4.25 build in Actions run `49925748320`; documentation and
+  its Pages artifact were generated successfully, with PR deployment skipped.
+- This reconciliation retains both changes and both historical runlog entries.
+  Fresh checks on the reconciled head remain required before the next merge.
+  Manuscript submission, publication and scientific acceptance remain separate.
