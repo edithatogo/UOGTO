@@ -1,16 +1,47 @@
 name: Repository Maintenance
 
 on:
+  pull_request:
+    paths:
+      - .github/workflows/maintenance.yml
+      - pixi.toml
+      - pixi.lock
+      - tests/test_maintenance_workflow.py
   schedule:
     - cron: '0 0 * * 0' # Run weekly on Sundays
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
+  qualify-pixi:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 20
+          persist-credentials: false
+      - name: Setup Pixi
+        uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.70.2
+          cache-write: false
+      - name: Verify the locked repository runtime
+        run: |
+          pixi --version
+          pixi run python -c 'import sys; assert sys.version_info[:3] == (3, 15, 2), sys.version'
+      - name: Build and validate with Pixi
+        run: pixi run make build validate test PYTHON=python
+
   validate-and-update:
+    if: ${{ github.event_name != 'pull_request' }}
+    permissions:
+      contents: write
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository

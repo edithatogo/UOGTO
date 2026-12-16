@@ -502,6 +502,8 @@ updated-head native gates and receiving-main operation remain separate.
   environment disconnected before the repaired suite could be run, so no new
   local validation result is claimed. Fresh `validate` and `Required Gate`
   checks, including `make validate` and `make test`, remain required before merge.
-- Execution of the schedule/manual-only Pixi maintenance path remains a
-  separate qualification requirement. No release or scientific acceptance is
-  implied by this test-contract correction.
+- Added isolated PR execution of setup-pixi, the locked Python 3.15.2
+  environment and the real build/validation/test commands. This job has read-only
+  permissions; the maintenance-writing job explicitly excludes PR events.
+  Fresh qualification results remain pending. Live external registry status,
+  scheduled updates and scientific acceptance remain separate concerns.
