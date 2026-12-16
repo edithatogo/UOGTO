@@ -1028,3 +1028,16 @@ Post-commit provenance refresh:
 - The final updated PR head still requires native `Required Gate` and `validate`
   checks. Receiving-main observer operation and external publication or
   scientific acceptance remain separate gates; this entry grants no authority.
+
+
+## 2026-12-17 — PR #153 Java/WIDOCO execution coverage
+
+- Added a path-scoped pull-request trigger to the existing WIDOCO workflow so
+  Java setup updates execute the real Java 17 build, pinned JAR checksum,
+  ontology validation, tests and documentation generation before merge.
+- The build has read-only repository permissions. Pages deployment explicitly
+  excludes pull-request events; deployment permissions belong only to that
+  job. PR build concurrency is separate from the existing publication queue.
+- The original five PR checks passed but did not run this workflow. The new
+  build and current-head required checks are pending; no WIDOCO execution,
+  deployment or scientific acceptance is claimed before their results exist.

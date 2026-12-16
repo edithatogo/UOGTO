@@ -489,3 +489,16 @@ work. This addition preserves every prior byte against PR head
 `5521d8aa7b303c33dd08d9e48c0dc079c7de05c3` and does not modify either branch.
 It completes the observer task's required status/runlog documentation; actual
 updated-head native gates and receiving-main operation remain separate.
+
+
+## 2026-12-17 — PR #153 Java/WIDOCO execution coverage
+
+- Added a path-scoped pull-request trigger to the existing WIDOCO workflow so
+  Java setup updates execute the real Java 17 build, pinned JAR checksum,
+  ontology validation, tests and documentation generation before merge.
+- The build has read-only repository permissions. Pages deployment explicitly
+  excludes pull-request events; deployment permissions belong only to that
+  job. PR build concurrency is separate from the existing publication queue.
+- The original five PR checks passed but did not run this workflow. The new
+  build and current-head required checks are pending; no WIDOCO execution,
+  deployment or scientific acceptance is claimed before their results exist.
