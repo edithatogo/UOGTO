@@ -1028,3 +1028,19 @@ Post-commit provenance refresh:
 - The final updated PR head still requires native `Required Gate` and `validate`
   checks. Receiving-main observer operation and external publication or
   scientific acceptance remain separate gates; this entry grants no authority.
+
+
+## 2026-12-17 — PR #154 Pixi setup qualification
+
+- Corrected the existing maintenance workflow contract test to require the
+  proposed `prefix-dev/setup-pixi@v0.11.3` action. The workflow retains Pixi
+  `v0.70.2`, schedule-only cache writes, publication-status artifacts and the
+  existing maintenance pull-request boundary.
+- The previous current-head failure was the stale `v0.9.6` assertion; its
+  hosted run passed 453 other tests with one existing skip. The local execution
+  environment disconnected before the repaired suite could be run, so no new
+  local validation result is claimed. Fresh `validate` and `Required Gate`
+  checks, including `make validate` and `make test`, remain required before merge.
+- Execution of the schedule/manual-only Pixi maintenance path remains a
+  separate qualification requirement. No release or scientific acceptance is
+  implied by this test-contract correction.

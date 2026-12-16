@@ -489,3 +489,19 @@ work. This addition preserves every prior byte against PR head
 `5521d8aa7b303c33dd08d9e48c0dc079c7de05c3` and does not modify either branch.
 It completes the observer task's required status/runlog documentation; actual
 updated-head native gates and receiving-main operation remain separate.
+
+
+## 2026-12-17 — PR #154 Pixi setup qualification
+
+- Corrected the existing maintenance workflow contract test to require the
+  proposed `prefix-dev/setup-pixi@v0.11.3` action. The workflow retains Pixi
+  `v0.70.2`, schedule-only cache writes, publication-status artifacts and the
+  existing maintenance pull-request boundary.
+- The previous current-head failure was the stale `v0.9.6` assertion; its
+  hosted run passed 453 other tests with one existing skip. The local execution
+  environment disconnected before the repaired suite could be run, so no new
+  local validation result is claimed. Fresh `validate` and `Required Gate`
+  checks, including `make validate` and `make test`, remain required before merge.
+- Execution of the schedule/manual-only Pixi maintenance path remains a
+  separate qualification requirement. No release or scientific acceptance is
+  implied by this test-contract correction.
