@@ -1028,3 +1028,16 @@ Post-commit provenance refresh:
 - The final updated PR head still requires native `Required Gate` and `validate`
   checks. Receiving-main observer operation and external publication or
   scientific acceptance remain separate gates; this entry grants no authority.
+
+
+## 2026-12-17 — PR #152 artifact uploader qualification
+
+- Updated the two existing arXiv/required-gate workflow assertions from
+  `actions/upload-artifact@v4` to the proposed `@v7`. Artifact names, retained
+  files, failure-on-missing behavior and the existing publication gates remain
+  intact; v7's default archive mode preserves the multi-file bundle contract.
+- The original current-head run passed 452 tests and skipped one existing
+  artifact-dependent test; only these two stale version assertions failed.
+  Fresh native `validate` and `Required Gate` runs, plus actual artifact upload
+  results, remain required. The disconnected local environment supplied no new
+  test result. This repair does not authorize manuscript submission or release.

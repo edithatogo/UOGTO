@@ -489,3 +489,16 @@ work. This addition preserves every prior byte against PR head
 `5521d8aa7b303c33dd08d9e48c0dc079c7de05c3` and does not modify either branch.
 It completes the observer task's required status/runlog documentation; actual
 updated-head native gates and receiving-main operation remain separate.
+
+
+## 2026-12-17 — PR #152 artifact uploader qualification
+
+- Updated the two existing arXiv/required-gate workflow assertions from
+  `actions/upload-artifact@v4` to the proposed `@v7`. Artifact names, retained
+  files, failure-on-missing behavior and the existing publication gates remain
+  intact; v7's default archive mode preserves the multi-file bundle contract.
+- The original current-head run passed 452 tests and skipped one existing
+  artifact-dependent test; only these two stale version assertions failed.
+  Fresh native `validate` and `Required Gate` runs, plus actual artifact upload
+  results, remain required. The disconnected local environment supplied no new
+  test result. This repair does not authorize manuscript submission or release.
