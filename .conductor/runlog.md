@@ -1070,3 +1070,30 @@ Post-commit provenance refresh:
   were relaxed. Release Metadata Gate still requires the expected annotated,
   verified signed tag and configured tagger identity; release publication and
   registry follow-through remain distinct from this local candidate result.
+
+
+## 2026-12-17 — PR #152 artifact uploader qualification
+
+- Updated the two existing arXiv/required-gate workflow assertions from
+  `actions/upload-artifact@v4` to the proposed `@v7`. Artifact names, retained
+  files, failure-on-missing behavior and the existing publication gates remain
+  intact; v7's default archive mode preserves the multi-file bundle contract.
+- The original current-head run passed 452 tests and skipped one existing
+  artifact-dependent test; only these two stale version assertions failed.
+  Fresh native `validate` and `Required Gate` runs, plus actual artifact upload
+  results, remain required. The disconnected local environment supplied no new
+  test result. This repair does not authorize manuscript submission or release.
+
+
+## 2026-12-17 — PR #103 current-main integration
+
+- Integrated main `e30e9e3aa31b83bc0971aadf12b5dfcdbf308b03` into the
+  qualified release-transition source from
+  `1afec8acf185ae62b5d6dca4df95a97e12160e3a`. The observed #152 uploader
+  update came from a separate main-branch integration. Both appended
+  conductor records and its workflow/test changes are retained.
+- The 1.1.0 release metadata, historical publication receipts, pending
+  current-release DOI and existing publication/scientific gates are preserved.
+- Local execution evidence is recorded with the PR repair receipt. Fresh
+  native `validate` and `Required Gate` checks must qualify the combined head;
+  earlier-head passes do not qualify this integration or authorize release.
