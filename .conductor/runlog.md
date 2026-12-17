@@ -1109,3 +1109,21 @@ Post-commit provenance refresh:
   not the DOI of 1.1.0. Current-release publication evidence stays pending.
 - Both the bot head and the qualified repair history are retained as parents.
   Fresh exact-head native validation remains required before merge or release.
+
+
+## 2026-12-17 — Separate release PR maintenance from publication
+
+- The existing Release Metadata Gate requires an annotated tag, the configured
+  tagger identity and a verified signature. Release Please's default release
+  creation does not run that gate first; its configured GitHub token also
+  prevents its release/tag events from starting downstream Actions workflows.
+- The supported `skip-github-release` input now keeps Release Please maintaining
+  release PRs without creating GitHub releases or tags. The signed-tag gate,
+  release validation, asset workflow and external publication checks remain
+  unchanged. This enforces the existing publication boundary without making
+  a future DOI or registry acceptance a prerequisite for PR integration.
+- A parsed-workflow regression verifies that release creation stays disabled
+  while release PR maintenance remains enabled. Local qualification is recorded
+  in the repair receipt; fresh required hosted checks still qualify this head.
+- The complete 1.1.0 candidate and both earlier integration histories remain
+  intact. This change creates no tag, release, archive or external submission.
