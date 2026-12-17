@@ -1,6 +1,12 @@
 name: Build WIDOCO Pages
 
 on:
+  pull_request:
+    paths:
+      - .github/workflows/widoco-pages.yml
+      - .github/actions/project-python/**
+      - pyproject.toml
+      - pixi.lock
   push:
     branches: [ main ]
     tags: [ "v*" ]
@@ -8,11 +14,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'publish' }}
   cancel-in-progress: false
 
 env:
@@ -31,7 +35,7 @@ jobs:
         uses: ./.github/actions/project-python
 
       - name: Set up Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -88,7 +92,10 @@ jobs:
 
   deploy:
     needs: build
-    if: ${{ vars.ENABLE_PAGES_DEPLOY == 'true' }}
+    if: ${{ github.event_name != 'pull_request' && vars.ENABLE_PAGES_DEPLOY == 'true' }}
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages

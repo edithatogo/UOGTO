@@ -502,3 +502,30 @@ updated-head native gates and receiving-main operation remain separate.
   Fresh native `validate` and `Required Gate` runs, plus actual artifact upload
   results, remain required. The disconnected local environment supplied no new
   test result. This repair does not authorize manuscript submission or release.
+
+
+## 2026-12-17 — PR #153 Java/WIDOCO execution coverage
+
+- Added a path-scoped pull-request trigger to the existing WIDOCO workflow so
+  Java setup updates execute the real Java 17 build, pinned JAR checksum,
+  ontology validation, tests and documentation generation before merge.
+- The build has read-only repository permissions. Pages deployment explicitly
+  excludes pull-request events; deployment permissions belong only to that
+  job. PR build concurrency is separate from the existing publication queue.
+- The original five PR checks passed but did not run this workflow. The new
+  build and current-head required checks are pending; no WIDOCO execution,
+  deployment or scientific acceptance is claimed before their results exist.
+
+
+## 2026-12-17 — Receiving-main qualification receipts
+
+- PR #152 merged as `e30e9e3aa31b83bc0971aadf12b5dfcdbf308b03` after all six
+  checks passed. Both uploaded artifact archives were downloaded and their
+  contents and SHA-256 digests verified. Native Python 3.15.2 validation and
+  the full test suite passed: 454 passed, one existing skip.
+- PR #153 head `6e0a0f02715d6166393635c7da2aa8e701dcc529` completed the real
+  Java 17/WIDOCO 1.4.25 build in Actions run `49925748320`; documentation and
+  its Pages artifact were generated successfully, with PR deployment skipped.
+- This reconciliation retains both changes and both historical runlog entries.
+  Fresh checks on the reconciled head remain required before the next merge.
+  Manuscript submission, publication and scientific acceptance remain separate.
