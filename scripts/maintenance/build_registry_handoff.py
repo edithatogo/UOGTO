@@ -8,19 +8,19 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.maintenance import check_doi_status, check_registry_links
+from scripts.maintenance import check_doi_status, check_registry_links, release_metadata
 
 DEFAULT_OUTPUT = ROOT / "dist" / "registry-handoff.json"
-VERSION = "1.0.0"
-RELEASE_TAG = "v1.0.0"
+VERSION = release_metadata.current_version()
+RELEASE_TAG = release_metadata.release_tag()
 ONTOLOGY_TITLE = "Universal Open Game Theory Ontology"
 PREFERRED_PREFIX = "uogto"
 CORE_NAMESPACE = "https://w3id.org/uogto/core#"
 EXTENSION_NAMESPACE = "https://w3id.org/uogto/extensions#"
 HOMEPAGE = "https://github.com/edithatogo/UOGTO"
 DOCUMENTATION_URL = "https://edithatogo.github.io/UOGTO/"
-RELEASE_URL = "https://github.com/edithatogo/UOGTO/releases/tag/v1.0.0"
-RELEASE_ASSET_BASE = "https://github.com/edithatogo/UOGTO/releases/download/v1.0.0/"
+RELEASE_URL = release_metadata.release_url()
+RELEASE_ASSET_BASE = release_metadata.release_asset_base()
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 LOV_SUBMISSION_URL = "https://github.com/pyvandenbussche/lov/issues/83"
 OLS_REQUEST_URL = "https://github.com/EBISPOT/ols4/issues/1305"
@@ -28,8 +28,8 @@ SUBMISSION_DATE = "2026-06-22"
 
 
 def doi_state() -> tuple[list[str], bool]:
-    text = check_doi_status.read_doi_docs()
-    return check_doi_status.extract_dois_from_docs(text), check_doi_status.has_doi_placeholder(text)
+    dois = check_doi_status.check_local_doi_state()
+    return dois, not dois
 
 
 def registry_urls() -> list[str]:
@@ -47,13 +47,18 @@ def build_registry_handoff(*, require_ready: bool = False) -> dict:
         raise AssertionError("Registry handoff is not ready: " + "; ".join(blockers))
 
     doi = dois[0] if dois else None
-    status = "submitted_to_registries" if not blockers else "pending_external_doi"
+    historically_submitted = VERSION == release_metadata.HISTORICAL_VERSION and not blockers
+    status = (
+        "pending_external_doi" if blockers else
+        "submitted_to_registries" if historically_submitted else "ready_for_registry_update"
+    )
     doi_value = f"https://doi.org/{doi}" if doi else None
 
     return {
         "schema": "uogto.registry-handoff.v1",
         "status": status,
         "blockers": blockers,
+        "historical_publication": release_metadata.historical_publication(),
         "ontology": {
             "title": ONTOLOGY_TITLE,
             "version": VERSION,
@@ -75,19 +80,21 @@ def build_registry_handoff(*, require_ready: bool = False) -> dict:
             "registry_handoff": RELEASE_ASSET_BASE + "registry-handoff.json",
         },
         "lov": {
-            "status": "submitted" if not blockers else "blocked_until_doi_recorded",
+            "status": "submitted" if historically_submitted else "blocked_until_doi_recorded" if blockers else "ready_for_version_update",
             "submission_document": "docs/registry/lov-submission.md",
-            "submission_date": SUBMISSION_DATE if not blockers else None,
-            "submission_url": LOV_SUBMISSION_URL if not blockers else None,
-            "review_status": "awaiting_maintainer_review" if not blockers else "not_submitted",
+            "submission_date": SUBMISSION_DATE if historically_submitted else None,
+            "submission_url": LOV_SUBMISSION_URL if historically_submitted else None,
+            "historical_submission_url": LOV_SUBMISSION_URL,
+            "review_status": "awaiting_maintainer_review" if historically_submitted else "current_version_not_submitted",
         },
         "ols": {
-            "status": "submitted" if not blockers else "blocked_until_doi_recorded",
+            "status": "submitted" if historically_submitted else "blocked_until_doi_recorded" if blockers else "ready_for_version_update",
             "submission_document": "docs/registry/ols-indexing.md",
             "requested_identifier": PREFERRED_PREFIX,
-            "request_date": SUBMISSION_DATE if not blockers else None,
-            "request_url": OLS_REQUEST_URL if not blockers else None,
-            "review_status": "awaiting_maintainer_review" if not blockers else "not_submitted",
+            "request_date": SUBMISSION_DATE if historically_submitted else None,
+            "request_url": OLS_REQUEST_URL if historically_submitted else None,
+            "historical_request_url": OLS_REQUEST_URL,
+            "review_status": "awaiting_maintainer_review" if historically_submitted else "current_version_not_submitted",
         },
         "required_urls": registry_urls(),
     }

@@ -34,7 +34,7 @@
     },
     {
       "identifier": "10.5281/zenodo.20796937",
-      "relation": "isIdenticalTo",
+      "relation": "isNewVersionOf",
       "resource_type": "dataset",
       "scheme": "doi"
     }

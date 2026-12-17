@@ -491,6 +491,24 @@ It completes the observer task's required status/runlog documentation; actual
 updated-head native gates and receiving-main operation remain separate.
 
 
+## 2026-12-17 — v1.1.0 release candidate identity
+
+PR #103 now aligns the package and Release Please version with the citation,
+Zenodo metadata, primary ontology version, generated assets and current handoffs.
+The release tools derive the active version from `pyproject.toml` and reject
+manifest, citation, ontology, DOI identity and asset-version disagreement.
+Dated v1.0 publication and registry records remain historical evidence; the
+current candidate has no recorded DOI and claims no current registry submission.
+
+Local `make all` passed on CPython 3.15.2: 463 tests passed and one existing
+arXiv-artifact test was skipped. Publishing metadata, registry links, semantic
+audit and regenerated release preflight passed. Eight transition regressions
+exercise version drift, historical DOI isolation, current live checks and
+preservation of dated records. Hosted Required Gate, native Paignia and
+publisher qualification remain required. Signed-tag verification and subsequent
+Zenodo/publication actions retain their existing gates.
+
+
 ## 2026-12-17 — PR #152 artifact uploader qualification
 
 - Updated the two existing arXiv/required-gate workflow assertions from
@@ -502,3 +520,29 @@ updated-head native gates and receiving-main operation remain separate.
   Fresh native `validate` and `Required Gate` runs, plus actual artifact upload
   results, remain required. The disconnected local environment supplied no new
   test result. This repair does not authorize manuscript submission or release.
+
+
+## 2026-12-17 — PR #103 current-main integration
+
+- Integrated main `e30e9e3aa31b83bc0971aadf12b5dfcdbf308b03` into the
+  qualified release-transition source from
+  `1afec8acf185ae62b5d6dca4df95a97e12160e3a`. The observed #152 uploader
+  update came from a separate main-branch integration. Both appended
+  conductor records and its workflow/test changes are retained.
+- The 1.1.0 release metadata, historical publication receipts, pending
+  current-release DOI and existing publication/scientific gates are preserved.
+- Local execution evidence is recorded with the PR repair receipt. Fresh
+  native `validate` and `Required Gate` checks must qualify the combined head;
+  earlier-head passes do not qualify this integration or authorize release.
+
+
+## 2026-12-17 — Preserve the release repair after bot regeneration
+
+- Release Please regenerated this branch as
+  `e12cf6889c7b3def4a477ea7d5e5ce2bb591cec6` from current main while the
+  qualified integration was being published. Its refreshed 2026-12-17
+  changelog is preserved with the coordinated 1.1.0 release-transition repair.
+- The historical 1.0.0 Zenodo DOI remains an `isNewVersionOf` relation; it is
+  not the DOI of 1.1.0. Current-release publication evidence stays pending.
+- Both the bot head and the qualified repair history are retained as parents.
+  Fresh exact-head native validation remains required before merge or release.
