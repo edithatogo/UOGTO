@@ -1030,6 +1030,45 @@ Post-commit provenance refresh:
   scientific acceptance remain separate gates; this entry grants no authority.
 
 
+## 2026-12-17 — PR #152 artifact uploader qualification
+
+- Updated the two existing arXiv/required-gate workflow assertions from
+  `actions/upload-artifact@v4` to the proposed `@v7`. Artifact names, retained
+  files, failure-on-missing behavior and the existing publication gates remain
+  intact; v7's default archive mode preserves the multi-file bundle contract.
+- The original current-head run passed 452 tests and skipped one existing
+  artifact-dependent test; only these two stale version assertions failed.
+  Fresh native `validate` and `Required Gate` runs, plus actual artifact upload
+  results, remain required. The disconnected local environment supplied no new
+  test result. This repair does not authorize manuscript submission or release.
+
+
+## 2026-12-17 — PR #153 Java/WIDOCO execution coverage
+
+- Added a path-scoped pull-request trigger to the existing WIDOCO workflow so
+  Java setup updates execute the real Java 17 build, pinned JAR checksum,
+  ontology validation, tests and documentation generation before merge.
+- The build has read-only repository permissions. Pages deployment explicitly
+  excludes pull-request events; deployment permissions belong only to that
+  job. PR build concurrency is separate from the existing publication queue.
+- The original five PR checks passed but did not run this workflow. The new
+  build and current-head required checks are pending; no WIDOCO execution,
+  deployment or scientific acceptance is claimed before their results exist.
+
+
+## 2026-12-17 — Receiving-main qualification receipts
+
+- PR #152 merged as `e30e9e3aa31b83bc0971aadf12b5dfcdbf308b03` after all six
+  checks passed. Both uploaded artifact archives were downloaded and their
+  contents and SHA-256 digests verified. Native Python 3.15.2 validation and
+  the full test suite passed: 454 passed, one existing skip.
+- PR #153 head `6e0a0f02715d6166393635c7da2aa8e701dcc529` completed the real
+  Java 17/WIDOCO 1.4.25 build in Actions run `49925748320`; documentation and
+  its Pages artifact were generated successfully, with PR deployment skipped.
+- This reconciliation retains both changes and both historical runlog entries.
+  Fresh checks on the reconciled head remain required before the next merge.
+  Manuscript submission, publication and scientific acceptance remain separate.
+
 ## 2026-12-17 — PR #154 Pixi setup qualification
 
 - Corrected the existing maintenance workflow contract test to require the
@@ -1046,3 +1085,21 @@ Post-commit provenance refresh:
   permissions; the maintenance-writing job explicitly excludes PR events.
   Fresh qualification results remain pending. Live external registry status,
   scheduled updates and scientific acceptance remain separate concerns.
+
+## 2026-12-17 — Combined Java and Pixi receiving candidate
+
+- PR #154 now contains the complete reviewed histories of #153 and #154,
+  including main's merged artifact-uploader repair #152. Only the two appended
+  Conductor records required conflict reconciliation; their prior evidence is
+  retained. PR #153 remains open until the combined candidate is qualified
+  and merged.
+- The original Java candidate executed Java 17 and WIDOCO 1.4.25 successfully
+  in Actions run `49925748320`. The original Pixi candidate executed Pixi
+  0.70.2 with locked Python 3.15.2 in run `49925875038`: build and validation
+  passed, with 454 tests passed and one existing skip.
+- Native build, validation and 454 tests also passed on the #153 receiving-main
+  tree. The combined local run did not complete successfully before the
+  execution workspace disconnected; no combined-run pass is claimed.
+  Fresh checks must qualify this combined revision before merge and pruning.
+- Documentation deployment, external registry updates, manuscript submission
+  and scientific acceptance retain their separate boundaries.

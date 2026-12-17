@@ -13,7 +13,7 @@ def test_arxiv_preflight_workflow_runs_strict_gate() -> None:
         "pytest tests/test_arxiv_source_package.py tests/test_arxiv_upload_ready.py",
         'make arxiv-preflight ARXIV_PDF_FLAGS="--require-pdf --require-arxiv-engine"',
         'make arxiv-upload-ready ARXIV_PDF_FLAGS="--require-pdf --require-arxiv-engine"',
-        "actions/upload-artifact@v4",
+        "actions/upload-artifact@v7",
         "uogto-arxiv-upload-ready",
         "retention-days: 90",
         "artifact-metadata: write",
