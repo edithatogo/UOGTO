@@ -1041,3 +1041,8 @@ Post-commit provenance refresh:
   Fresh native `validate` and `Required Gate` runs, plus actual artifact upload
   results, remain required. The disconnected local environment supplied no new
   test result. This repair does not authorize manuscript submission or release.
+
+
+## 2026-12-17 — Renovate onboarding qualification
+
+The [bounded maintenance receipt](../conductor/tracks/repository_maturity_20261108/renovate-onboarding-20261217.md) records the refreshed PR #121, canonical preset, external hook proposals and a same-commit FAIR Action version-hint correction. Existing ontology, runtime, dependency and publication inputs remain unchanged. Local RDF/SHACL validation and 454 tests (one existing skip) pass on the recorded baseline; fresh candidate and actual hosted receiving gates remain explicit. No MAT/SGC programme completion or Dependabot retirement is claimed.
