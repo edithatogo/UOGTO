@@ -1030,6 +1030,48 @@ Post-commit provenance refresh:
   scientific acceptance remain separate gates; this entry grants no authority.
 
 
+## 2026-12-17 — PR #103 current-release qualification
+
+- Reproduced the two original publishing/readiness failures at PR head
+  `89bbaca56029e61c2f813bb152125faf68deb4c4`. The candidate had package/manifest/
+  Zenodo version 1.1.0 but citation, ontology, packager and handoffs still
+  identified 1.0.0. Updating only the old assertion would hide that disagreement.
+- Aligned current metadata and added version-specific candidate notes. Shared
+  release identity now validates package/manifest agreement and supplies current
+  asset URLs. Current DOI discovery uses citation metadata and version-matching
+  Zenodo records; a historical DOI cannot satisfy live current-release checks.
+- Retained all dated v1.0 and registry records. Current registry submission dates
+  and URLs remain empty until current-version evidence exists. New DOI recording
+  updates only the active citation, Zenodo metadata and release notes. A source
+  comparison checked 136 historical, contract, paper, shape, example, instruction
+  and workflow files against the starting head: all were byte-identical.
+- Completed `make all` with the declared CPython 3.15.2 runtime and an external
+  pytest temporary directory: build, ontology validation, 463 passing tests,
+  one existing local arXiv-artifact skip and populated-module coverage checks.
+  The 24,707 warnings come from existing RDFLib deprecations. An earlier run was
+  interrupted by a workspace restart and is not counted as a completed run.
+- Completed `make publishing-metadata registry-links release-preflight` and
+  `python scripts/maintenance/audit_semantics.py`. The generated asset manifest
+  reports 1.1.0 and all five listed SHA256 values match the generated files.
+  `check_release_readiness.py --require-published` correctly exits nonzero while
+  the current DOI is absent. Candidate preflight does not claim publication.
+- Completed full-gate log SHA256:
+  `d8c3dac589b715d315fb2efd5a30c84ecf36560623d3b278c90a12b7d99ed760`.
+  Release-preflight log SHA256:
+  `2372a72b692d42a4ae0b1fc9576e21a0975875dddec92b977d698c13d408ea93`.
+  Semantic-audit log SHA256:
+  `27822da8060a7e449774f754f4fc4b815863c533345069137984faf148208280`.
+- Independent read-only source review found no blocking issue in the identity,
+  DOI isolation, current handoff/readiness or eight transition regressions. That
+  review did not execute the suites and is separate from the results above.
+- Hosted validation for the resulting commit remains required, including native
+  Paignia, manuscript/PDF and strict arXiv checks. No thresholds, workflow gates,
+  historical receipts, source/licensing dispositions or scientific acceptance
+  were relaxed. Release Metadata Gate still requires the expected annotated,
+  verified signed tag and configured tagger identity; release publication and
+  registry follow-through remain distinct from this local candidate result.
+
+
 ## 2026-12-17 — PR #152 artifact uploader qualification
 
 - Updated the two existing arXiv/required-gate workflow assertions from
@@ -1043,6 +1085,66 @@ Post-commit provenance refresh:
   test result. This repair does not authorize manuscript submission or release.
 
 
+## 2026-12-17 — PR #103 current-main integration
+
+- Integrated main `e30e9e3aa31b83bc0971aadf12b5dfcdbf308b03` into the
+  qualified release-transition source from
+  `1afec8acf185ae62b5d6dca4df95a97e12160e3a`. The observed #152 uploader
+  update came from a separate main-branch integration. Both appended
+  conductor records and its workflow/test changes are retained.
+- The 1.1.0 release metadata, historical publication receipts, pending
+  current-release DOI and existing publication/scientific gates are preserved.
+- Local execution evidence is recorded with the PR repair receipt. Fresh
+  native `validate` and `Required Gate` checks must qualify the combined head;
+  earlier-head passes do not qualify this integration or authorize release.
+
+
+## 2026-12-17 — Preserve the release repair after bot regeneration
+
+- Release Please regenerated this branch as
+  `e12cf6889c7b3def4a477ea7d5e5ce2bb591cec6` from current main while the
+  qualified integration was being published. Its refreshed 2026-12-17
+  changelog is preserved with the coordinated 1.1.0 release-transition repair.
+- The historical 1.0.0 Zenodo DOI remains an `isNewVersionOf` relation; it is
+  not the DOI of 1.1.0. Current-release publication evidence stays pending.
+- Both the bot head and the qualified repair history are retained as parents.
+  Fresh exact-head native validation remains required before merge or release.
+
+
+## 2026-12-17 — Separate release PR maintenance from publication
+
+- The existing Release Metadata Gate requires an annotated tag, the configured
+  tagger identity and a verified signature. Release Please's default release
+  creation does not run that gate first; its configured GitHub token also
+  prevents its release/tag events from starting downstream Actions workflows.
+- The supported `skip-github-release` input now keeps Release Please maintaining
+  release PRs without creating GitHub releases or tags. The signed-tag gate,
+  release validation, asset workflow and external publication checks remain
+  unchanged. This enforces the existing publication boundary without making
+  a future DOI or registry acceptance a prerequisite for PR integration.
+- A parsed-workflow regression verifies that release creation stays disabled
+  while release PR maintenance remains enabled. Local qualification is recorded
+  in the repair receipt; fresh required hosted checks still qualify this head.
+- The complete 1.1.0 candidate and both earlier integration histories remain
+  intact. This change creates no tag, release, archive or external submission.
+
+
 ## 2026-12-17 — Renovate onboarding qualification
 
 The [bounded maintenance receipt](../conductor/tracks/repository_maturity_20261108/renovate-onboarding-20261217.md) records the refreshed PR #121, canonical preset, external hook proposals and a same-commit FAIR Action version-hint correction. Existing ontology, runtime, dependency and publication inputs remain unchanged. Local RDF/SHACL validation and 454 tests (one existing skip) pass on the recorded baseline; fresh candidate and actual hosted receiving gates remain explicit. No MAT/SGC programme completion or Dependabot retirement is claimed.
+
+
+## 2026-12-17 — Preserve the release repair across Renovate onboarding
+
+Received main `a145c06cedf9cd862c06085931cce727faba9ca1` integrates existing
+onboarding PR #121. This reconciliation retains PR #103's reviewed release
+transition and publication-boundary repair from tree `0a623691`, receives the
+exact main Renovate configuration and onboarding receipt, and preserves its
+same-commit FAIR Action version-hint correction. Both ledgers retain their
+existing bytes and append the received onboarding section verbatim.
+
+The active version, historical DOI relationship, release-PR maintenance and
+`skip-github-release: true` behavior remain unchanged. Existing signed-tag,
+publication and scientific acceptance requirements are retained. Local full
+validation and fresh hosted qualification are recorded separately; this
+source integration does not constitute a release or external submission.

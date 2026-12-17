@@ -5,11 +5,14 @@ import uuid
 from pathlib import Path
 from unittest import mock
 
-from scripts.maintenance import build_extended_registry_handoff
+from scripts.maintenance import build_extended_registry_handoff, release_metadata
 
 
 class TestExtendedRegistryHandoff(unittest.TestCase):
     def setUp(self):
+        candidate_dois = mock.patch.object(release_metadata, "current_release_dois", return_value=[])
+        candidate_dois.start()
+        self.addCleanup(candidate_dois.stop)
         self.temp_dir = Path(".tmp") / f"test_extended_registry_handoff_{uuid.uuid4().hex}"
         self.temp_dir.mkdir(parents=True, exist_ok=True)
 
@@ -19,7 +22,7 @@ class TestExtendedRegistryHandoff(unittest.TestCase):
     def test_packet_records_second_wave_statuses(self):
         packet = build_extended_registry_handoff.build_extended_registry_handoff()
         self.assertEqual(packet["schema"], "uogto.extended-registry-handoff.v1")
-        self.assertEqual(packet["status"], "external_review_pending")
+        self.assertEqual(packet["status"], "external_actions_pending")
         self.assertEqual(packet["targets"]["prefix_cc"]["submitted"]["uogto"]["uri"], "https://w3id.org/uogto/core#")
         self.assertEqual(packet["targets"]["prefix_cc"]["submitted"]["uogtox"]["uri"], "https://w3id.org/uogto/extensions#")
         self.assertEqual(packet["targets"]["fairsharing"]["record"], "https://fairsharing.org/8382")
@@ -76,7 +79,9 @@ class TestExtendedRegistryHandoff(unittest.TestCase):
         self.assertIn("approved public project metadata", packet["targets"]["bioregistry"]["orcid_handling"])
         self.assertIn("bioregistry", packet["review_pending"])
         self.assertEqual(packet["targets"]["obo_foundry"]["status"], "not_prioritized")
-        self.assertIn("10.5281/zenodo.20796937", packet["ontology"]["doi"])
+        self.assertIsNone(packet["ontology"]["doi"])
+        self.assertEqual(packet["ontology"]["version"], release_metadata.current_version())
+        self.assertEqual(packet["historical_publication"]["doi"], "10.5281/zenodo.20796937")
 
     def test_packet_records_future_enrichment_decision(self):
         packet = build_extended_registry_handoff.build_extended_registry_handoff()

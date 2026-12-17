@@ -1,11 +1,17 @@
 import argparse
 import hashlib
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.maintenance import release_metadata
+
 DEFAULT_DIST_DIR = ROOT / "dist"
 REQUIRED_RELEASE_ASSETS = [
     "uogto.ttl",
@@ -63,8 +69,11 @@ def write_release_manifest(dist_dir: Path, version: str) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Package UOGTO generated release assets.")
     parser.add_argument("--dist-dir", default=str(DEFAULT_DIST_DIR), help="Generated dist directory.")
-    parser.add_argument("--version", default="1.0.0", help="Release version for the manifest.")
+    parser.add_argument("--version", default=release_metadata.current_version(), help="Release version for the manifest.")
     args = parser.parse_args()
+
+    if args.version != release_metadata.current_version():
+        raise AssertionError("Release asset version must match pyproject.toml")
 
     write_release_manifest(Path(args.dist_dir), args.version)
     print("Release asset manifest and checksums written.")

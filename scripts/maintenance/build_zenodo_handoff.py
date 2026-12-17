@@ -8,19 +8,18 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.maintenance import check_doi_status
+from scripts.maintenance import check_doi_status, release_metadata
 
 
 DEFAULT_OUTPUT = ROOT / "dist" / "zenodo-handoff.json"
 REPOSITORY_URL = "https://github.com/edithatogo/UOGTO"
-RELEASE_URL = "https://github.com/edithatogo/UOGTO/releases/tag/v1.0.0"
-RELEASE_ASSET_BASE = "https://github.com/edithatogo/UOGTO/releases/download/v1.0.0/"
+RELEASE_URL = release_metadata.release_url()
+RELEASE_ASSET_BASE = release_metadata.release_asset_base()
 
 
 def build_zenodo_handoff() -> dict:
-    docs_text = check_doi_status.read_doi_docs()
-    local_dois = check_doi_status.extract_dois_from_docs(docs_text)
-    pending = check_doi_status.has_doi_placeholder(docs_text)
+    local_dois = check_doi_status.check_local_doi_state()
+    pending = not local_dois
     blockers = []
     if pending:
         blockers.append("Zenodo DOI is not recorded in DOI-dependent release and registry documents.")
@@ -33,7 +32,8 @@ def build_zenodo_handoff() -> dict:
         "blockers": blockers,
         "repository_url": REPOSITORY_URL,
         "release_url": RELEASE_URL,
-        "release_tag": "v1.0.0",
+        "release_tag": release_metadata.release_tag(),
+        "historical_publication": release_metadata.historical_publication(),
         "release_assets": {
             "uogto.ttl": RELEASE_ASSET_BASE + "uogto.ttl",
             "uogto-shapes.ttl": RELEASE_ASSET_BASE + "uogto-shapes.ttl",
@@ -43,10 +43,7 @@ def build_zenodo_handoff() -> dict:
         "metadata_files": [
             "CITATION.cff",
             ".zenodo.json",
-            "docs/releases/v1.0.md",
-            "docs/registry/metadata-checklist.md",
-            "docs/registry/lov-submission.md",
-            "docs/registry/ols-indexing.md",
+            release_metadata.release_notes_path().relative_to(ROOT).as_posix(),
         ],
         "account_side_cli": {
             "command": "python scripts/maintenance/check_zenodo_depositions.py --json",

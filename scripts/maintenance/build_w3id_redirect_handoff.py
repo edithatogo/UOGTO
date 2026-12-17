@@ -8,13 +8,14 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.maintenance import release_metadata
 
 DEFAULT_OUTPUT = ROOT / "dist" / "w3id-redirect-handoff.json"
 W3ID_REPOSITORY = "https://github.com/perma-id/w3id.org"
 W3ID_PULL_REQUEST_URL = "https://github.com/perma-id/w3id.org/pull/6238"
 W3ID_PATH = "uogto/.htaccess"
 DOCUMENTATION_URL = "https://edithatogo.github.io/UOGTO/"
-RELEASE_ASSET_URL = "https://github.com/edithatogo/UOGTO/releases/download/v1.0.0/uogto.ttl"
+RELEASE_ASSET_URL = release_metadata.release_asset_base() + "uogto.ttl"
 NAMESPACE_REDIRECTS = [
     {
         "source": "https://w3id.org/uogto/",
@@ -58,6 +59,7 @@ def build_w3id_handoff() -> dict:
         "w3id_path": W3ID_PATH,
         "documentation_url": DOCUMENTATION_URL,
         "release_asset_url": RELEASE_ASSET_URL,
+        "redirect_evidence_scope": "Existing namespace redirects; not verification of current release assets.",
         "namespace_note": "URL fragments are not sent to the server; redirects cover /uogto/core and /uogto/extensions for hash namespaces.",
         "redirects": NAMESPACE_REDIRECTS,
         "htaccess": render_htaccess(),

@@ -9,7 +9,7 @@
   "packages": {
     ".": {
       "release-type": "python",
-      "extra-files": ["CITATION.cff", ".zenodo.json"]
+      "extra-files": ["CITATION.cff", ".zenodo.json", "ontologies/core/uogto-core.ttl"]
     }
   }
 }
