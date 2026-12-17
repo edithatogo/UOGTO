@@ -1127,3 +1127,24 @@ Post-commit provenance refresh:
   in the repair receipt; fresh required hosted checks still qualify this head.
 - The complete 1.1.0 candidate and both earlier integration histories remain
   intact. This change creates no tag, release, archive or external submission.
+
+
+## 2026-12-17 — Renovate onboarding qualification
+
+The [bounded maintenance receipt](../conductor/tracks/repository_maturity_20261108/renovate-onboarding-20261217.md) records the refreshed PR #121, canonical preset, external hook proposals and a same-commit FAIR Action version-hint correction. Existing ontology, runtime, dependency and publication inputs remain unchanged. Local RDF/SHACL validation and 454 tests (one existing skip) pass on the recorded baseline; fresh candidate and actual hosted receiving gates remain explicit. No MAT/SGC programme completion or Dependabot retirement is claimed.
+
+
+## 2026-12-17 — Preserve the release repair across Renovate onboarding
+
+Received main `a145c06cedf9cd862c06085931cce727faba9ca1` integrates existing
+onboarding PR #121. This reconciliation retains PR #103's reviewed release
+transition and publication-boundary repair from tree `0a623691`, receives the
+exact main Renovate configuration and onboarding receipt, and preserves its
+same-commit FAIR Action version-hint correction. Both ledgers retain their
+existing bytes and append the received onboarding section verbatim.
+
+The active version, historical DOI relationship, release-PR maintenance and
+`skip-github-release: true` behavior remain unchanged. Existing signed-tag,
+publication and scientific acceptance requirements are retained. Local full
+validation and fresh hosted qualification are recorded separately; this
+source integration does not constitute a release or external submission.
