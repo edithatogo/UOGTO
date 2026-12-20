@@ -1,5 +1,124 @@
 # UOGTO Project Status
 
+## 2026-11-25 — Paignia T22 discounted Markov semantics
+
+The [discounted Markov profile](../docs/contracts/executable-discounted-markov-profile-v1.md)
+adds source-side admission, ordered projection and a frozen synthetic
+recurring-funding replay for [UOGTO #144](https://github.com/edithatogo/UOGTO/issues/144).
+Admission checks complete labelled bindings and the exact binary64 mass bound.
+The replay has exact first-seat values `[32/13, -16/13]` and initial value
+`20/13`. Paignia owns native solver and I/O qualification.
+
+## 2026-11-25 — External game catalogues
+
+The versioned [catalogue](../docs/contracts/external-game-catalogues-v1.md)
+indexes 38 Gambit catalogue models and 131 contributed files, the 78 GAMUT
+registry entries and 146 OpenSpiel registrations with two companion interfaces. The JSON-LD dataset links exact
+source hashes and existing semantic classes. Executable admission is a
+separate game and method claim.
+
+## 2026-11-22 — Executed tutorial declaration reuse
+
+The `finite-perfect-information` intake now records the synthetic tutorial
+coordination case at consumer revision
+`3851a2346c8e9cc457c7bfee67848be13fc8ca46`, with existing full-IRI terms, exact
+provider/validator pins, source hashes and separate semantic/native observations.
+Its semantic disposition is `reuse_existing`; no new class or solver is implied.
+The UOGTO declaration check accepts the supported profile and rejects unsupported
+execution/information claims. Full RDF mapping and SGC acceptance remain open.
+
+`make validate` now passes locally under CPython 3.15.2 with the tutorial's
+locked UOGTO dependency set. The 25 relative links and three recorded consumer
+hashes also pass. Ontology, SHACL, runtime and existing protected holds are
+unchanged; this does not convert tutorial startup failures into hosted passes.
+
+## 2026-11-22 — Application and partner scope clarification
+
+The intake contract now names exactly `nhra_game`, `gtpcnz`,
+`new-drug-reimbursement-game`, `ginsim`, `tobac` and `tutorial_health_gt` as the
+current downstream applications. Innovate remains a parallel innovation
+library; generic game methods migrate gradually after parity. Kairos, Voiage
+and Dapane retain their reusable capabilities through optional, acyclic
+composition. Voiage owns VoP/VoH and their demo; archive/registry material is
+not a direct Paignia application or transfer requirement.
+
+This maintainer clarification changes documentation only. Four existing
+contribution checks, 25 local link targets and `git diff --check` passed.
+The previously recorded semantic-validation environment limitation and all
+SGC/provider acceptance scopes remain unchanged.
+
+## 2026-11-22 — Downstream-game evolution policy
+
+The [canonical semantic intake](../docs/contracts/downstream-game-intake.md)
+requires a UOGTO mapping/example update for every new or changed downstream
+game and links reusable implementation to Paignia through shared intake keys.
+Two initial rows reuse existing bounded profiles; six require mapping review.
+Agent, contribution and PR guidance now carry this development contract.
+
+The SGC metadata now agrees with the existing index/plan: SGC.01 and SGC.07
+are implemented, with six leaves and both consumer acceptance scopes pending.
+This reconciles the recorded November profile evidence; no ontology or runtime
+behaviour changed. Four existing contribution checks and 25 local Markdown
+link targets passed. `make validate PYTHON=python` could not run because the
+available Python 3.12.14 environment lacks RDFLib; the declared repository
+runtime remains CPython 3.15.2. See the run log for the exact scope and limits.
+
+## 2026-11-21 — SGC.01 executable information-set handoff
+
+The scoped RDF profile and installed wheel preserve full identifiers and
+declare the selected game's root, typed state inventory and decision groups.
+Rust 1.75.0 admits the positive partition in `paignia-core` at `d4047c0` and
+rejects all four contrasting native controls. SGC.02–SGC.06 and SGC.08 remain
+open. [Profile and verification](../docs/contracts/executable-information-set-profile-v1.md)
+
+## 2026-11-21 — SGC.01 runtime qualification candidate
+
+The packaged v1 declaration admits an absolute specification URI and rejects
+relative and empty URIs. The repository-local CPython 3.15.2 environment passed
+the ontology, test, coverage, publishing-metadata and registry link checks.
+Linux and Windows Pixi locks resolve the same Python patch. Hosted gates and
+the information-set profile remain open.
+
+## 2026-11-20 — Executable declaration validation
+
+The SGC.01 repair candidate explicitly checks absolute specification URIs
+and rejects tolerances outside binary64 range. Its installed wheel imports
+the declaration module and validates the required package closure.
+The candidate passed `make validate` and `make test` on CPython 3.15.2.
+Provider information-set semantics and the consumer receipts remain open.
+
+## 2026-11-08 — Comprehensive sourcing, attribution and next-paper plan
+
+The canonical source programme now includes comprehensive discovery, acquisition,
+attribution and comparison. All 90 declared input items are preserved in 60 seed
+records, with 74 references across 64 attribution records. Unresolved identities
+and inherited evidence remain explicit. OCS has eleven pending research leaves;
+MNV.00 planning is complete with twelve manuscript-integration leaves pending.
+
+Integrated make validate and make test pass: 310 passed, one local arXiv-artifact
+skip, 55 dependency warnings. SourceRight CSL, citation linkage, snapshot/link and
+track checks pass; internal review found no remaining blockers. These are planning
+and engineering checks, not completed comprehensive research or a revised paper.
+Canonical detail and evidence: `conductor/status.md`, `conductor/runlog.md`,
+`docs/research/game-semantics-citation-check-20261108.json` and
+`docs/paper/next-version-plan-20261108.md`. Hosted state is on PR #127.
+
+## 2026-11-08 — Current reconciliation evidence
+
+Canonical registry: `conductor/tracks.md`; current status and detailed verification:
+`conductor/status.md` and `conductor/tracks/semantic_reconciliation_20261108/metadata.json`.
+
+Semantic/mapping/runner repairs and the bounded source audit are implemented.
+`make validate`, semantic audit and comparison checks pass. `make test` reports
+310 passed, 1 skipped (local arXiv-artifact test), 55 warnings. SGC.07 is complete;
+seven SGC leaves and both receipt scopes remain pending. Four additional programme
+tracks retain their explicit pending implementation/research work. The status
+reporter now distinguishes canonical active tracks from historical bootstrap phases.
+
+Earlier missing-RDFLib notes below describe past environments; they are not the
+current validation result. Historical publication and board records retain their
+original scope. Hosted CI/merge status is supplied by the pull request.
+
 ## 2026-11-08 Created Paignia Repository Handoff
 
 - Updated the semantic consumer contract to the created `edithatogo/paignia`
@@ -352,3 +471,117 @@ Status: complete and remotely verified.
 - Issues #85-#88 are implemented as separate companion modules using the established `uogtox:` namespace contract.
 - Each pack has a worked example, SHACL constraints, deterministic competency query, and JSON-LD context coverage.
 - Local gates passed: semantic audit, `make build`, `make validate`, and `make test` (264 passed, 52 warnings).
+
+
+## 2026-12-02 — Read-only conflict observer adoption: required task record
+
+PR #150 adds the P8-pinned metadata observer and its bounded advisory proposal
+route. The [adoption receipt](../conductor/tracks/repository_maturity_20261108/merge-conflict-detector-adoption-20261202.md)
+records its scope, source identities and validation boundaries. The caller
+grants no branch write, merge, model execution, registry publication or semantic
+acceptance authority. MAT.01–MAT.06 and all existing scientific gates retain
+their current status.
+
+Root, the integration coordinator, assigned only this task's appended sections
+in the two `.conductor` ledgers. PR137 retains ownership of its existing and
+proposed ledger changes; PR128 retains its canonical-ledger and track-registry
+work. This addition preserves every prior byte against PR head
+`5521d8aa7b303c33dd08d9e48c0dc079c7de05c3` and does not modify either branch.
+It completes the observer task's required status/runlog documentation; actual
+updated-head native gates and receiving-main operation remain separate.
+
+
+## 2026-12-17 — v1.1.0 release candidate identity
+
+PR #103 now aligns the package and Release Please version with the citation,
+Zenodo metadata, primary ontology version, generated assets and current handoffs.
+The release tools derive the active version from `pyproject.toml` and reject
+manifest, citation, ontology, DOI identity and asset-version disagreement.
+Dated v1.0 publication and registry records remain historical evidence; the
+current candidate has no recorded DOI and claims no current registry submission.
+
+Local `make all` passed on CPython 3.15.2: 463 tests passed and one existing
+arXiv-artifact test was skipped. Publishing metadata, registry links, semantic
+audit and regenerated release preflight passed. Eight transition regressions
+exercise version drift, historical DOI isolation, current live checks and
+preservation of dated records. Hosted Required Gate, native Paignia and
+publisher qualification remain required. Signed-tag verification and subsequent
+Zenodo/publication actions retain their existing gates.
+
+
+## 2026-12-17 — PR #152 artifact uploader qualification
+
+- Updated the two existing arXiv/required-gate workflow assertions from
+  `actions/upload-artifact@v4` to the proposed `@v7`. Artifact names, retained
+  files, failure-on-missing behavior and the existing publication gates remain
+  intact; v7's default archive mode preserves the multi-file bundle contract.
+- The original current-head run passed 452 tests and skipped one existing
+  artifact-dependent test; only these two stale version assertions failed.
+  Fresh native `validate` and `Required Gate` runs, plus actual artifact upload
+  results, remain required. The disconnected local environment supplied no new
+  test result. This repair does not authorize manuscript submission or release.
+
+
+## 2026-12-17 — PR #103 current-main integration
+
+- Integrated main `e30e9e3aa31b83bc0971aadf12b5dfcdbf308b03` into the
+  qualified release-transition source from
+  `1afec8acf185ae62b5d6dca4df95a97e12160e3a`. The observed #152 uploader
+  update came from a separate main-branch integration. Both appended
+  conductor records and its workflow/test changes are retained.
+- The 1.1.0 release metadata, historical publication receipts, pending
+  current-release DOI and existing publication/scientific gates are preserved.
+- Local execution evidence is recorded with the PR repair receipt. Fresh
+  native `validate` and `Required Gate` checks must qualify the combined head;
+  earlier-head passes do not qualify this integration or authorize release.
+
+
+## 2026-12-17 — Preserve the release repair after bot regeneration
+
+- Release Please regenerated this branch as
+  `e12cf6889c7b3def4a477ea7d5e5ce2bb591cec6` from current main while the
+  qualified integration was being published. Its refreshed 2026-12-17
+  changelog is preserved with the coordinated 1.1.0 release-transition repair.
+- The historical 1.0.0 Zenodo DOI remains an `isNewVersionOf` relation; it is
+  not the DOI of 1.1.0. Current-release publication evidence stays pending.
+- Both the bot head and the qualified repair history are retained as parents.
+  Fresh exact-head native validation remains required before merge or release.
+
+
+## 2026-12-17 — Separate release PR maintenance from publication
+
+- The existing Release Metadata Gate requires an annotated tag, the configured
+  tagger identity and a verified signature. Release Please's default release
+  creation does not run that gate first; its configured GitHub token also
+  prevents its release/tag events from starting downstream Actions workflows.
+- The supported `skip-github-release` input now keeps Release Please maintaining
+  release PRs without creating GitHub releases or tags. The signed-tag gate,
+  release validation, asset workflow and external publication checks remain
+  unchanged. This enforces the existing publication boundary without making
+  a future DOI or registry acceptance a prerequisite for PR integration.
+- A parsed-workflow regression verifies that release creation stays disabled
+  while release PR maintenance remains enabled. Local qualification is recorded
+  in the repair receipt; fresh required hosted checks still qualify this head.
+- The complete 1.1.0 candidate and both earlier integration histories remain
+  intact. This change creates no tag, release, archive or external submission.
+
+
+## 2026-12-17 — Renovate onboarding qualification
+
+The [bounded maintenance receipt](../conductor/tracks/repository_maturity_20261108/renovate-onboarding-20261217.md) records the refreshed PR #121, canonical preset, external hook proposals and a same-commit FAIR Action version-hint correction. Existing ontology, runtime, dependency and publication inputs remain unchanged. Local RDF/SHACL validation and 454 tests (one existing skip) pass on the recorded baseline; fresh candidate and actual hosted receiving gates remain explicit. No MAT/SGC programme completion or Dependabot retirement is claimed.
+
+
+## 2026-12-17 — Preserve the release repair across Renovate onboarding
+
+Received main `a145c06cedf9cd862c06085931cce727faba9ca1` integrates existing
+onboarding PR #121. This reconciliation retains PR #103's reviewed release
+transition and publication-boundary repair from tree `0a623691`, receives the
+exact main Renovate configuration and onboarding receipt, and preserves its
+same-commit FAIR Action version-hint correction. Both ledgers retain their
+existing bytes and append the received onboarding section verbatim.
+
+The active version, historical DOI relationship, release-PR maintenance and
+`skip-github-release: true` behavior remain unchanged. Existing signed-tag,
+publication and scientific acceptance requirements are retained. Local full
+validation and fresh hosted qualification are recorded separately; this
+source integration does not constitute a release or external submission.

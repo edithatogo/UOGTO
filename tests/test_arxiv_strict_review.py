@@ -47,7 +47,7 @@ def test_required_gate_runs_validation_and_strict_arxiv_score() -> None:
         "make registry-links",
         "scripts/maintenance/score_arxiv_submission.py",
         "--threshold 995",
-        "actions/upload-artifact@v4",
+        "actions/upload-artifact@v7",
     ]:
         assert expected in workflow
 

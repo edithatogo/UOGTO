@@ -1,9 +1,15 @@
 import argparse
 import json
+import sys
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.maintenance import release_metadata
+
 DEFAULT_OUTPUT = ROOT / "dist" / "extended-registry-handoff.json"
 DOC_PATH = ROOT / "docs" / "registry" / "extended-discoverability-submissions.md"
 ENRICHMENT_PATH = ROOT / "docs" / "registry" / "registry-enrichment-decision.json"
@@ -170,6 +176,9 @@ def build_extended_registry_handoff() -> dict:
         )
 
     blockers = []
+    current_dois = release_metadata.current_release_dois()
+    if not current_dois:
+        blockers.append({"target": "current_release", "message": "Current release DOI is not recorded."})
     for name, target in TARGETS.items():
         if target["route"] not in doc_text:
             raise AssertionError(f"Extended registry doc missing route for {name}: {target['route']}")
@@ -189,17 +198,20 @@ def build_extended_registry_handoff() -> dict:
         "status": "external_actions_pending" if blockers else "external_review_pending" if review_pending else "complete",
         "blockers": blockers,
         "review_pending": review_pending,
+        "historical_publication": release_metadata.historical_publication(),
+        "target_evidence_scope": "Recorded project/registry observations; not acceptance of the current release.",
         "ontology": {
             "title": "Universal Open Game Theory Ontology (UOGTO)",
             "preferred_prefix": "uogto",
             "extension_prefix": "uogtox",
             "core_namespace": CORE_NAMESPACE,
             "extension_namespace": EXTENSION_NAMESPACE,
-            "doi": DOI_URL,
+            "version": release_metadata.current_version(),
+            "doi": f"https://doi.org/{current_dois[0]}" if current_dois else None,
             "repository": REPOSITORY_URL,
             "documentation": DOCUMENTATION_URL,
-            "release": RELEASE_URL,
-            "canonical_rdf": RDF_ASSET_URL,
+            "release": release_metadata.release_url(),
+            "canonical_rdf": release_metadata.release_asset_base() + "uogto.ttl",
             "author_orcid": AUTHOR_ORCID_URL,
         },
         "cross_registry_metadata_supplement": REGISTRY_METADATA_SUPPLEMENT,
