@@ -34,12 +34,12 @@
     },
     {
       "identifier": "10.5281/zenodo.20796937",
-      "relation": "isIdenticalTo",
+      "relation": "isNewVersionOf",
       "resource_type": "dataset",
       "scheme": "doi"
     }
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "eng",
   "access_right": "open"
 }

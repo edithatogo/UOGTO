@@ -1,4 +1,5 @@
 import json
+import sys
 from pathlib import Path
 
 import yaml
@@ -8,6 +9,11 @@ from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.maintenance import release_metadata
+
 REPOSITORY_URL = "https://github.com/edithatogo/UOGTO"
 CORE_NAMESPACE = "https://w3id.org/uogto/core#"
 CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/"
@@ -171,6 +177,9 @@ def validate_zenodo_schema(zenodo):
 
 def check_required_files():
     missing = [path for path in REQUIRED_FILES if not (ROOT / path).exists()]
+    current_notes = release_metadata.release_notes_path()
+    if not current_notes.exists():
+        missing.append(current_notes.relative_to(ROOT).as_posix())
     if missing:
         raise AssertionError(f"Missing publishing metadata files: {', '.join(missing)}")
 
@@ -180,8 +189,8 @@ def check_citation():
     validate_citation_schema(citation)
     if citation["title"] != "Universal Open Game Theory Ontology (UOGTO)":
         raise AssertionError("CITATION.cff title does not match release title")
-    if citation["version"] != "1.0.0":
-        raise AssertionError("CITATION.cff version must match v1.0.0 release metadata")
+    if citation["version"] != release_metadata.current_version():
+        raise AssertionError("CITATION.cff version must match pyproject.toml release metadata")
     if citation["url"] != REPOSITORY_URL or citation["repository-code"] != REPOSITORY_URL:
         raise AssertionError("CITATION.cff repository URLs must point to edithatogo/UOGTO")
     if not any(author.get("orcid") == AUTHOR_ORCID_URL for author in citation["authors"]):
@@ -194,8 +203,15 @@ def check_zenodo():
     validate_zenodo_schema(zenodo)
     if zenodo["title"] != "Universal Open Game Theory Ontology (UOGTO)":
         raise AssertionError(".zenodo.json title does not match release title")
-    if zenodo["version"] != "1.0.0":
-        raise AssertionError(".zenodo.json version must match v1.0.0 release metadata")
+    if zenodo["version"] != release_metadata.current_version():
+        raise AssertionError(".zenodo.json version must match pyproject.toml release metadata")
+    identity_dois = {
+        item["identifier"]
+        for item in zenodo["related_identifiers"]
+        if item.get("scheme") == "doi" and item.get("relation") == "isIdenticalTo"
+    }
+    if identity_dois != set(release_metadata.current_release_dois()):
+        raise AssertionError("Zenodo identity DOI must match the current release citation DOI")
     if not any(creator.get("orcid") == AUTHOR_ORCID for creator in zenodo["creators"]):
         raise AssertionError(".zenodo.json must publish the approved creator ORCID")
     if not any(item["identifier"] == REPOSITORY_URL for item in zenodo["related_identifiers"]):
@@ -247,7 +263,7 @@ def check_registry_annotations():
         DCTERMS.title: Literal("Universal Open Game Theory Ontology (UOGTO)", lang="en"),
         DCTERMS.creator: Literal("UOGTO Contributors"),
         DCTERMS.license: URIRef(CC_BY_4),
-        OWL.versionInfo: Literal("1.0.0"),
+        OWL.versionInfo: Literal(release_metadata.current_version()),
         VANN.preferredNamespacePrefix: Literal("uogto"),
         VANN.preferredNamespaceUri: Literal(CORE_NAMESPACE),
     }
