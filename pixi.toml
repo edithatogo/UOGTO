@@ -7,7 +7,7 @@ channels = ["conda-forge"]
 platforms = ["win-64", "linux-64"]
 
 [dependencies]
-python = "==3.15.2"
+python = "==3.15.3"
 rdflib = ">=7.0.0"
 pyshacl = ">=0.25.0"
 pytest = ">=8.0.0"
