@@ -443,3 +443,34 @@ def test_duplicate_activity_measure_is_rejected_same_scenario_and_allowed_separa
     )
     conforms, report = check(funding_data, schema)
     assert conforms, report
+
+
+def test_cq23_separates_valuation_policies_and_ledgers(data, schema) -> None:
+    clone_subject(data, EX.policy, EX["usd-policy"])
+    data.set((EX["usd-policy"], COST.currency, Literal("USD")))
+    clone_subject(data, EX["collection-a-line"], EX["usd-collection-a-line"])
+    data.set((EX["usd-collection-a-line"], COST.valuationPolicy, EX["usd-policy"]))
+    data.set((EX["usd-collection-a-line"], COST.lineAmount, decimal("7.00")))
+    data.add(
+        (
+            EX["usd-collection-a-line"],
+            COST.valuationRecipe,
+            Literal("Synthetic AUD-to-USD policy conversion for CQ23 regression test."),
+        )
+    )
+    data.add((EX["usd-ledger"], RDF.type, COST.ComponentLedger))
+    data.add((EX["usd-ledger"], COST.valuationPolicy, EX["usd-policy"]))
+    data.add((EX["usd-ledger"], COST.hasLine, EX["usd-collection-a-line"]))
+    conforms, report = check(data, schema)
+    assert conforms, report
+    query = (ROOT / "competency-questions/cq23-costing-infant-attribution.rq").read_text()
+    rows = list(data.query(query))
+    by_key = {
+        (row.ledger, row.policy, str(row.scenarioKey), row.infant): Decimal(row.attributedAmount)
+        for row in rows
+    }
+    assert by_key == {
+        (EX.ledger, EX.policy, "synthetic-baseline", EX["infant-a"]): Decimal("60.00"),
+        (EX.ledger, EX.policy, "synthetic-baseline", EX["infant-b"]): Decimal("90.00"),
+        (EX["usd-ledger"], EX["usd-policy"], "synthetic-baseline", EX["infant-a"]): Decimal("7.00"),
+    }
