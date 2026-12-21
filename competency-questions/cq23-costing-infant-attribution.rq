@@ -10,7 +10,7 @@ WHERE {
   ?infant a ex:Infant .
   {
     ?line a cost:ValuationLine ; cost:scenarioKey ?scenarioKey ;
-          cost:sourceResourceUse/cost:forCostObject ?object ; cost:lineAmount ?amount .
+          (cost:sourceResourceUse|cost:sourceActivityMeasure)/cost:forCostObject ?object ; cost:lineAmount ?amount .
     ?object cost:relatedCostObject ?infant .
     FILTER NOT EXISTS { ?pool cost:hasComponentLine ?line }
   }

@@ -390,3 +390,28 @@ def test_cq23_separates_scenarios_without_combining_totals(data, schema) -> None
         ("synthetic-baseline", str(EX["infant-b"])): Decimal("90.00"),
         ("sensitivity-scenario", str(EX["infant-a"])): Decimal("10.00"),
     }
+
+
+def test_cq23_includes_activity_sourced_lines(data, schema) -> None:
+    activity = EX["collection-a-activity"]
+    data.add((activity, RDF.type, COST.ActivityMeasure))
+    data.add((activity, COST.forCostObject, EX["specimen-a"]))
+    data.remove((EX["collection-a-line"], COST.sourceResourceUse, None))
+    data.add((EX["collection-a-line"], COST.sourceActivityMeasure, activity))
+    data.add(
+        (
+            EX["collection-a-line"],
+            COST.valuationRecipe,
+            Literal("Synthetic activity-to-resource mapping for CQ23 regression test."),
+        )
+    )
+    query = (ROOT / "competency-questions/cq23-costing-infant-attribution.rq").read_text()
+    rows = list(data.query(query))
+    by_scenario_infant = {
+        (str(row.scenarioKey), str(row.infant)): Decimal(row.attributedAmount)
+        for row in rows
+    }
+    assert by_scenario_infant == {
+        ("synthetic-baseline", str(EX["infant-a"])): Decimal("60.00"),
+        ("synthetic-baseline", str(EX["infant-b"])): Decimal("90.00"),
+    }
