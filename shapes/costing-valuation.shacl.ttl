@@ -179,6 +179,13 @@ cost:ComponentLedgerShape a sh:NodeShape ;
             SELECT DISTINCT $this WHERE { $this cost:hasLine ?first, ?second .
                 ?first cost:sourceResourceUse/cost:resourceUseId ?id ; cost:componentKey ?component ; cost:scenarioKey ?scenario .
                 ?second cost:sourceResourceUse/cost:resourceUseId ?id ; cost:componentKey ?component ; cost:scenarioKey ?scenario .
+                FILTER (?first != ?second) }""" ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "An activity measure may be valued only once per component and scenario in a ledger." ;
+        sh:select """PREFIX cost: <https://w3id.org/uogto/packs/costing-valuation#>
+            SELECT DISTINCT $this WHERE { $this cost:hasLine ?first, ?second .
+                ?first cost:sourceActivityMeasure ?activity ; cost:componentKey ?component ; cost:scenarioKey ?scenario .
+                ?second cost:sourceActivityMeasure ?activity ; cost:componentKey ?component ; cost:scenarioKey ?scenario .
                 FILTER (?first != ?second) }""" ] .
 
 cost:AllocationPolicyShape a sh:NodeShape ;
@@ -244,7 +251,13 @@ cost:CostPoolShape a sh:NodeShape ;
         sh:message "One pool has one consolidated allocation per recipient cost object." ;
         sh:select """PREFIX cost: <https://w3id.org/uogto/packs/costing-valuation#>
             SELECT DISTINCT $this WHERE { $this cost:hasAllocation ?first, ?second .
-                ?first cost:allocatedTo ?recipient . ?second cost:allocatedTo ?recipient . FILTER (?first != ?second) }""" ] .
+                ?first cost:allocatedTo ?recipient . ?second cost:allocatedTo ?recipient . FILTER (?first != ?second) }""" ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "All component lines in a cost pool must share one scenario." ;
+        sh:select """PREFIX cost: <https://w3id.org/uogto/packs/costing-valuation#>
+            SELECT DISTINCT $this WHERE { $this cost:hasComponentLine ?first, ?second .
+                ?first cost:scenarioKey ?s1 . ?second cost:scenarioKey ?s2 .
+                FILTER (?s1 != ?s2) }""" ] .
 
 cost:AllocationShape a sh:NodeShape ;
     sh:targetClass cost:Allocation ;

@@ -415,3 +415,31 @@ def test_cq23_includes_activity_sourced_lines(data, schema) -> None:
         ("synthetic-baseline", str(EX["infant-a"])): Decimal("60.00"),
         ("synthetic-baseline", str(EX["infant-b"])): Decimal("90.00"),
     }
+
+
+def test_mixed_scenario_cost_pool_is_rejected(data, schema) -> None:
+    clone_subject(data, EX["batch-line"], EX["alt-batch-line"])
+    data.set((EX["alt-batch-line"], COST.scenarioKey, Literal("sensitivity-scenario")))
+    data.add((EX.ledger, COST.hasLine, EX["alt-batch-line"]))
+    data.add((EX["batch-pool"], COST.hasComponentLine, EX["alt-batch-line"]))
+    data.set((EX["batch-pool"], COST.poolAmount, decimal("200.00")))
+    data.set((EX["batch-to-a"], COST.allocatedAmount, decimal("100.00")))
+    data.set((EX["batch-to-b"], COST.allocatedAmount, decimal("100.00")))
+    conforms, report = check(data, schema)
+    assert not conforms
+    assert "share one scenario" in report
+
+
+def test_duplicate_activity_measure_is_rejected_same_scenario_and_allowed_separate_scenario(
+    funding_data, schema
+) -> None:
+    clone_subject(funding_data, FUND["funding-line"], FUND["duplicate-funding-line"])
+    funding_data.add((FUND["funding-ledger"], COST.hasLine, FUND["duplicate-funding-line"]))
+    conforms, report = check(funding_data, schema)
+    assert not conforms
+    assert "activity measure" in report
+    funding_data.set(
+        (FUND["duplicate-funding-line"], COST.scenarioKey, Literal("sensitivity-scenario"))
+    )
+    conforms, report = check(funding_data, schema)
+    assert conforms, report
