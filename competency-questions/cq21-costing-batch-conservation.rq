@@ -1,10 +1,12 @@
 PREFIX cost: <https://w3id.org/uogto/packs/costing-valuation#>
 # Retrieve conserved shared-batch costs without adding allocation views to expense.
-SELECT ?pool ?poolAmount ?allocatedTotal ?unallocatedAmount ?recipientCount
+# OPTIONAL preserves valid pools with zero allocations instead of dropping them.
+SELECT ?pool ?poolAmount (COALESCE(SUM(?amount), 0) AS ?allocatedTotal) ?unallocatedAmount (COUNT(DISTINCT ?recipient) AS ?recipientCount)
 WHERE {
   ?pool a cost:CostPool ; cost:poolAmount ?poolAmount ; cost:unallocatedAmount ?unallocatedAmount .
-  { SELECT ?pool (SUM(?amount) AS ?allocatedTotal) (COUNT(DISTINCT ?recipient) AS ?recipientCount)
-    WHERE { ?pool cost:hasAllocation ?allocation .
-            ?allocation cost:allocatedAmount ?amount ; cost:allocatedTo ?recipient . }
-    GROUP BY ?pool }
+  OPTIONAL {
+    ?pool cost:hasAllocation ?allocation .
+    ?allocation cost:allocatedAmount ?amount ; cost:allocatedTo ?recipient .
+  }
 }
+GROUP BY ?pool ?poolAmount ?unallocatedAmount

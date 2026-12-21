@@ -352,3 +352,41 @@ def test_jsonld_context_preserves_exact_decimal_and_iri_types() -> None:
     assert quantity.datatype == XSD.decimal
     assert quantity.toPython() == Decimal("0.100000000000000000000001")
     assert graph.value(EX["jsonld-observation"], COST.usesResource) == EX["staff-time"]
+
+
+def test_cq21_preserves_entirely_unallocated_pool(data, schema) -> None:
+    for allocation in list(data.objects(EX["batch-pool"], COST.hasAllocation)):
+        data.remove((EX["batch-pool"], COST.hasAllocation, allocation))
+        data.remove((allocation, None, None))
+    data.set((EX["batch-pool"], COST.unallocatedFraction, decimal("1.00")))
+    data.set((EX["batch-pool"], COST.unallocatedAmount, decimal("100.00")))
+    conforms, report = check(data, schema)
+    assert conforms, report
+    query = (ROOT / "competency-questions/cq21-costing-batch-conservation.rq").read_text()
+    rows = list(data.query(query))
+    assert len(rows) == 1
+    row = rows[0]
+    assert row.pool == EX["batch-pool"]
+    assert Decimal(row.poolAmount) == Decimal("100.00")
+    assert Decimal(row.allocatedTotal) == Decimal("0")
+    assert Decimal(row.unallocatedAmount) == Decimal("100.00")
+    assert int(row.recipientCount) == 0
+
+
+def test_cq23_separates_scenarios_without_combining_totals(data, schema) -> None:
+    clone_subject(data, EX["collection-a-line"], EX["alt-collection-a-line"])
+    data.set((EX["alt-collection-a-line"], COST.scenarioKey, Literal("sensitivity-scenario")))
+    data.add((EX.ledger, COST.hasLine, EX["alt-collection-a-line"]))
+    conforms, report = check(data, schema)
+    assert conforms, report
+    query = (ROOT / "competency-questions/cq23-costing-infant-attribution.rq").read_text()
+    rows = list(data.query(query))
+    by_scenario_infant = {
+        (str(row.scenarioKey), str(row.infant)): Decimal(row.attributedAmount)
+        for row in rows
+    }
+    assert by_scenario_infant == {
+        ("synthetic-baseline", str(EX["infant-a"])): Decimal("60.00"),
+        ("synthetic-baseline", str(EX["infant-b"])): Decimal("90.00"),
+        ("sensitivity-scenario", str(EX["infant-a"])): Decimal("10.00"),
+    }
