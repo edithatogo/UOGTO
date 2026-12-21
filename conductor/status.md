@@ -2,6 +2,14 @@
 
 Updated: `2026-11-08`
 
+## Costing and reporting update — 2026-11-08
+
+`costing_valuation_reporting_20261108` adds an optional semantic pack, source
+catalogue reconciliation and synthetic newborn-screening conformance example.
+This work does not qualify a costing runtime, establish external consensus or
+close unrelated publishing/game-contract tracks. Exact validation evidence is
+recorded in the [track plan](./tracks/costing_valuation_reporting_20261108/plan.md).
+
 ## 2026-11-08 — Comprehensive sourcing, attribution and next-paper plan
 
 - Expanded source coverage to all identifiable in-scope game-theory ontologies and

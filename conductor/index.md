@@ -32,6 +32,11 @@ implementation evidence, and GitHub project synchronization.
 - [Video-game environment profiles](./tracks/video_game_environment_profiles_20261108/index.md)
 - [Programme, baselines and acceptance evidence](../docs/roadmap/frontier-programme-20261108.md)
 
+## Applied costing and reporting
+
+- [Costing, valuation and reporting ontology](./tracks/costing_valuation_reporting_20261108/index.md)
+- [Reporting reconciliation guide](../docs/costing-valuation-reporting.md)
+
 ## Operating Notes
 
 - `conductor/tracks.md` is the readable registry for all active, completed, and
