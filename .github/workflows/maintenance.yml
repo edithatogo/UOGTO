@@ -20,9 +20,9 @@ jobs:
           persist-credentials: false
 
       - name: Setup Pixi
-        uses: prefix-dev/setup-pixi@v0.9.6
+        uses: prefix-dev/setup-pixi@v0.11.4
         with:
-          pixi-version: v0.70.2
+          pixi-version: v0.87.0
           cache-write: ${{ github.event_name == 'schedule' }}
 
       - name: Check Remote Repository Status
