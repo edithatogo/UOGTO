@@ -7,6 +7,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.maintenance import release_metadata
+
 EXPECTED_TITLE = "Universal Open Game Theory Ontology"
 EXPECTED_REPOSITORY = "https://github.com/edithatogo/UOGTO"
 ZENODO_RECORDS_API = "https://zenodo.org/api/records"
@@ -77,11 +82,13 @@ def extract_record_doi(record: dict) -> str | None:
     return None
 
 
-def find_uogto_zenodo_dois(payload: dict) -> list[str]:
+def find_uogto_zenodo_dois(payload: dict, *, version: str | None = None) -> list[str]:
     hits = payload.get("hits", {}).get("hits", [])
     dois = []
     for record in hits:
-        if record_matches_uogto(record):
+        if record_matches_uogto(record) and (
+            version is None or record.get("metadata", {}).get("version") == version
+        ):
             doi = extract_record_doi(record)
             if doi:
                 dois.append(doi)
@@ -95,7 +102,7 @@ def zenodo_record_id_from_doi(doi: str) -> str | None:
     return None
 
 
-def check_direct_zenodo_doi(doi: str, timeout: int = 20) -> str | None:
+def check_direct_zenodo_doi(doi: str, timeout: int = 20, *, version: str | None = None) -> str | None:
     record_id = zenodo_record_id_from_doi(doi)
     if not record_id:
         return None
@@ -105,28 +112,25 @@ def check_direct_zenodo_doi(doi: str, timeout: int = 20) -> str | None:
         return None
     if not record_matches_uogto(record):
         return None
+    if version is not None and record.get("metadata", {}).get("version") != version:
+        return None
     return doi
 
 
 def check_local_doi_state(*, require_doi: bool = False) -> list[str]:
-    text = read_doi_docs()
-    dois = extract_dois_from_docs(text)
-    if require_doi:
-        if has_doi_placeholder(text):
-            raise AssertionError("DOI placeholders remain in DOI-dependent docs")
-        if not dois:
-            raise AssertionError("No DOI is recorded in DOI-dependent docs")
-    elif not has_doi_placeholder(text) and not dois:
-        raise AssertionError("DOI placeholders are absent but no DOI is recorded in DOI-dependent docs")
+    dois = release_metadata.current_release_dois()
+    if require_doi and not dois:
+        raise AssertionError("No DOI is recorded for the current release")
     return dois
 
 
 def check_live_zenodo(*, require_doi: bool = False, timeout: int = 20) -> list[str]:
     payload = fetch_json(build_zenodo_query_url(), timeout=timeout)
-    dois = find_uogto_zenodo_dois(payload)
+    version = release_metadata.current_version()
+    dois = find_uogto_zenodo_dois(payload, version=version)
     if not dois:
-        for doi in extract_dois_from_docs(read_doi_docs()):
-            direct_doi = check_direct_zenodo_doi(doi, timeout=timeout)
+        for doi in release_metadata.current_release_dois():
+            direct_doi = check_direct_zenodo_doi(doi, timeout=timeout, version=version)
             if direct_doi:
                 dois.append(direct_doi)
         dois = sorted(set(dois))
