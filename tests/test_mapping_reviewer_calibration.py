@@ -85,3 +85,17 @@ def test_mapping_reviewer_calibration_generates_balanced_sample(tmp_path) -> Non
     assert report_json["dataset"]["sample_size"] == 3
     assert "Reviewer calibration sample" in report_md
     assert "sample_id" in report_csv
+
+
+
+def test_calibration_sample_is_input_order_independent(tmp_path) -> None:
+    orders = [["a", "b"], ["b", "a"]]
+    samples = []
+    for index, order in enumerate(orders):
+        review_csv = tmp_path / f"review-{index}.csv"
+        lines = ["source_id,target_id,decision"]
+        lines += [f"{name},ext:{name},accepted" for name in order]
+        review_csv.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        summary = generate_report(review_csv, tmp_path / f"out-{index}", sample_size=2)
+        samples.append([row["source_id"] for row in summary["sample"]])
+    assert samples == [["a", "b"], ["a", "b"]]

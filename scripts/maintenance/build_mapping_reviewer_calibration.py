@@ -135,8 +135,8 @@ def generate_report(
 ) -> dict[str, Any]:
     rows = _read_rows(review_csv)
     reviewed_rows = [row for row in rows if _is_positive(row) is not None]
-    accepted = [row for row in reviewed_rows if _is_positive(row)]
-    rejected = [row for row in reviewed_rows if _is_positive(row) is False]
+    accepted = sorted((r for r in reviewed_rows if _is_positive(r)), key=_review_key)
+    rejected = sorted((r for r in reviewed_rows if _is_positive(r) is False), key=_review_key)
 
     half = max(sample_size // 2, 1)
     sample = accepted[:half] + rejected[:half]
@@ -255,4 +255,18 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    
+    
+    pass  # Entry point below, after _review_key is defined.
+def _review_key(record: dict[str, Any]) -> tuple[str, str, str]:
+    return (
+        _pick_field(record, "source_id", "source"),
+        _pick_field(record, "target_id", "target"),
+        _decision(record),
+    )
+
+
+if __name__ == "__main__":
     raise SystemExit(main())
+
+
