@@ -4,11 +4,14 @@ import uuid
 from pathlib import Path
 from unittest import mock
 
-from scripts.maintenance import build_publication_status
+from scripts.maintenance import build_publication_status, release_metadata
 
 
 class TestPublicationStatus(unittest.TestCase):
     def setUp(self):
+        candidate_dois = mock.patch.object(release_metadata, "current_release_dois", return_value=[])
+        candidate_dois.start()
+        self.addCleanup(candidate_dois.stop)
         self.temp_dir = Path(".tmp") / f"test_publication_status_{uuid.uuid4().hex}"
         self.temp_dir.mkdir(parents=True, exist_ok=True)
 
@@ -18,15 +21,18 @@ class TestPublicationStatus(unittest.TestCase):
     def test_status_aggregates_external_publication_blockers(self):
         packet = build_publication_status.build_publication_status()
         self.assertEqual(packet["schema"], "uogto.publication-status.v1")
-        self.assertEqual(packet["status"], "published")
-        self.assertEqual(packet["checks"]["doi"]["status"], "recorded")
-        self.assertEqual(packet["checks"]["doi"]["local_dois"], ["10.5281/zenodo.20796937"])
-        self.assertEqual(packet["checks"]["lov"]["status"], "submitted")
-        self.assertEqual(packet["checks"]["lov"]["submission_url"], "https://github.com/pyvandenbussche/lov/issues/83")
-        self.assertEqual(packet["checks"]["ols"]["status"], "submitted")
-        self.assertEqual(packet["checks"]["ols"]["request_url"], "https://github.com/EBISPOT/ols4/issues/1305")
+        self.assertEqual(packet["status"], "pending_external_publication_steps")
+        self.assertEqual(packet["release_tag"], release_metadata.release_tag())
+        self.assertEqual(packet["checks"]["doi"]["status"], "pending_external_zenodo_doi")
+        self.assertEqual(packet["checks"]["doi"]["local_dois"], [])
+        self.assertEqual(packet["checks"]["lov"]["status"], "blocked_until_doi_recorded")
+        self.assertIsNone(packet["checks"]["lov"]["submission_url"])
+        self.assertEqual(packet["checks"]["ols"]["status"], "blocked_until_doi_recorded")
+        self.assertIsNone(packet["checks"]["ols"]["request_url"])
+        self.assertEqual(packet["checks"]["release_assets"]["status"], "not_verified_for_current_release")
+        self.assertEqual(packet["historical_publication"]["doi"], "10.5281/zenodo.20796937")
         self.assertEqual(packet["checks"]["w3id"]["status"], "live_redirects_verified")
-        self.assertEqual(packet["checks"]["extended_registry"]["status"], "external_review_pending")
+        self.assertEqual(packet["checks"]["extended_registry"]["status"], "external_actions_pending")
         self.assertEqual(packet["checks"]["extended_registry"]["packet"], "dist/extended-registry-handoff.json")
         self.assertIn("extended-registry-handoff.json", packet["assets"])
         self.assertIn("publication-status.json", packet["assets"])

@@ -57,6 +57,9 @@ dynamic trace claims additionally need SGC.06 and qualified native dispatch.
   to the exact provider and Voiage consumer versions. Keep semantic, numerical,
   static and dynamic acceptance separate; do not close the whole track from one
   profile-specific receipt or make this integration a universal SGC.08 prerequisite.
+- [ ] SGC.08: bind the selected profile and artifacts to the exact provider and
+  Voiage consumer versions. Keep semantic, numerical, static and dynamic acceptance
+  separate; do not close the whole track from one profile-specific receipt.
 
 ## Competency questions and test cases
 

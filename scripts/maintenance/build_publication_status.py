@@ -18,14 +18,15 @@ from scripts.maintenance import (
     build_zenodo_handoff,
     check_doi_status,
     check_w3id_status,
+    release_metadata,
 )
 
 
 DEFAULT_OUTPUT = ROOT / "dist" / "publication-status.json"
-RELEASE_TAG = "v1.0.0"
+RELEASE_TAG = release_metadata.release_tag()
 PAGES_URL = "https://edithatogo.github.io/UOGTO/"
-RELEASE_URL = "https://github.com/edithatogo/UOGTO/releases/tag/v1.0.0"
-RELEASE_ASSET_BASE = "https://github.com/edithatogo/UOGTO/releases/download/v1.0.0/"
+RELEASE_URL = release_metadata.release_url()
+RELEASE_ASSET_BASE = release_metadata.release_asset_base()
 PUBLICATION_ASSETS = [
     "release-assets-manifest.json",
     "SHA256SUMS",
@@ -46,9 +47,8 @@ class UrlObservation:
 
 
 def doi_summary() -> dict:
-    docs_text = check_doi_status.read_doi_docs()
-    local_dois = check_doi_status.extract_dois_from_docs(docs_text)
-    placeholders = check_doi_status.has_doi_placeholder(docs_text)
+    local_dois = check_doi_status.check_local_doi_state()
+    placeholders = not local_dois
     return {
         "status": "recorded" if local_dois and not placeholders else "pending_external_zenodo_doi",
         "local_dois": local_dois,
@@ -100,6 +100,7 @@ def build_publication_status(*, include_live: bool = False, require_live: bool =
     zenodo = build_zenodo_handoff.build_zenodo_handoff()
     w3id = build_w3id_redirect_handoff.build_w3id_handoff()
     doi = doi_summary()
+    historical_release = release_metadata.current_version() == release_metadata.HISTORICAL_VERSION
 
     blockers = []
     for source, packet in [
@@ -124,21 +125,27 @@ def build_publication_status(*, include_live: bool = False, require_live: bool =
                 "message": "Zenodo DOI is not recorded locally; DOI-dependent LOV and OLS submissions remain blocked.",
             }
         )
+    if not historical_release and not (include_live or require_live):
+        blockers.append({
+            "source": "release_assets",
+            "message": "Current release publication has not been verified; run the live publication check after release.",
+        })
 
     packet = {
         "schema": "uogto.publication-status.v1",
         "status": "published" if not blockers else "pending_external_publication_steps",
         "release_tag": RELEASE_TAG,
         "release_url": RELEASE_URL,
+        "historical_publication": release_metadata.historical_publication(),
         "documentation_url": PAGES_URL,
         "assets": release_asset_urls(),
         "checks": {
             "documentation": {
-                "status": "published",
+                "status": "published" if historical_release else "not_verified_for_current_release",
                 "url": PAGES_URL,
             },
             "release_assets": {
-                "status": "published",
+                "status": "published" if historical_release else "not_verified_for_current_release",
                 "release_url": RELEASE_URL,
             },
             "doi": doi,
@@ -181,6 +188,12 @@ def build_publication_status(*, include_live: bool = False, require_live: bool =
         failed_urls.extend(
             item["url"] for item in observations["release_assets"].values() if not item["ok"]
         )
+        if observations["documentation"]["ok"]:
+            packet["checks"]["documentation"]["status"] = "published"
+        if all(item["ok"] for item in observations["release_assets"].values()):
+            packet["checks"]["release_assets"]["status"] = "published"
+        if not doi["local_dois"] or not set(doi["local_dois"]).issubset(observations["zenodo_dois"]):
+            failed_urls.append("current release Zenodo DOI")
         if require_live:
             if not observations["w3id"]["pull_request"]["merged"]:
                 failed_urls.append(observations["w3id"]["pull_request"]["url"])
