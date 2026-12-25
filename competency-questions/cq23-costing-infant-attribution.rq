@@ -1,0 +1,30 @@
+PREFIX cost: <https://w3id.org/uogto/packs/costing-valuation#>
+PREFIX ex: <http://example.org/costing/newborn/>
+# An allocation replaces the recipient view of pooled lines; it is never added
+# again as a second incurred expense. Separate ledgers, valuation policies, and
+# scenarios before summing so alternative monetary views are never combined.
+# This query uses the fixture's one-step specimen/episode-to-infant relationship,
+# not an asserted universal care pathway.
+SELECT ?ledger ?policy ?scenarioKey ?infant (SUM(?amount) AS ?attributedAmount)
+WHERE {
+  ?infant a ex:Infant .
+  {
+    ?ledger a cost:ComponentLedger ; cost:valuationPolicy ?policy ; cost:hasLine ?line .
+    ?line a cost:ValuationLine ; cost:valuationPolicy ?policy ; cost:scenarioKey ?scenarioKey ;
+          (cost:sourceResourceUse|cost:sourceActivityMeasure)/cost:forCostObject ?object ; cost:lineAmount ?amount .
+    ?object cost:relatedCostObject ?infant .
+    FILTER NOT EXISTS { ?pool cost:componentLedger ?ledger ; cost:hasComponentLine ?line }
+  }
+  UNION
+  {
+    SELECT DISTINCT ?allocation ?ledger ?policy ?scenarioKey ?infant ?amount
+    WHERE {
+      ?allocation a cost:Allocation ; cost:fromPool ?pool ;
+                  cost:allocatedTo ?infant ; cost:allocatedAmount ?amount .
+      ?pool cost:componentLedger ?ledger ; cost:hasComponentLine/cost:scenarioKey ?scenarioKey .
+      ?ledger cost:valuationPolicy ?policy .
+    }
+  }
+}
+GROUP BY ?ledger ?policy ?scenarioKey ?infant
+HAVING (COUNT(?amount) > 0)

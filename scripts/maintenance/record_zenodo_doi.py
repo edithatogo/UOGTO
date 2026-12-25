@@ -1,16 +1,19 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.maintenance import release_metadata
+
 DOI_PATTERN = re.compile(r"^10\.\d{4,9}/[-._;()/:A-Z0-9]+$", re.IGNORECASE)
 DOI_DOCS = [
-    ROOT / "docs/releases/v1.0.md",
-    ROOT / "docs/registry/metadata-checklist.md",
-    ROOT / "docs/registry/lov-submission.md",
-    ROOT / "docs/registry/ols-indexing.md",
+    release_metadata.release_notes_path(),
 ]
 PLACEHOLDERS = [
     "`TBD after v1.0.0 release archiving`",

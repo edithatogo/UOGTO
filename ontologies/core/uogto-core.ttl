@@ -14,7 +14,7 @@
     dcterms:description "The core release ontology for modeling games, strategies, actions, outcomes, payoffs, equilibria, execution traces, and extensible game-theoretic semantics."@en ;
     dcterms:creator "UOGTO Contributors" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "1.0.0" ;
+    owl:versionInfo "1.1.0" ; # x-release-please-version
     vann:preferredNamespacePrefix "uogto" ;
     vann:preferredNamespaceUri "https://w3id.org/uogto/core#" ;
     skos:definition "The core schema for modeling games, strategies, actions, outcomes, and payoffs."@en .

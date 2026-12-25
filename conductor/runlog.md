@@ -7,6 +7,14 @@ ontology or runner interfaces. Three properties pass at 500 examples on Python
 3.10.22; `make validate` passes. The initial full test run exposed a missing local
 build backend, retained in the [execution receipt](tracks/repository_maturity_20261108/graph-properties-20261120.md).
 MAT.04 remains open for measured scale and consumer qualification.
+## 2026-11-08 — Costing, valuation and reporting reconciliation
+
+- Added optional applied costing semantics and a separate HTA payoff bridge.
+- Added exact input, rate provenance, shared allocation and reporting-evidence constraints.
+- Added a fictional newborn-screening batch example and four competency questions.
+- Reconciled a sourced standards_check catalogue into versioned domains, requirements and project-defined profiles.
+- Kept protocols/reviews, reporting completeness, appraisal and scientific validation distinct.
+- Validation evidence and remaining qualification are recorded in `tracks/costing_valuation_reporting_20261108/plan.md`.
 
 ## 2026-11-08 — Comprehensive sourcing, attribution and next-paper plan
 

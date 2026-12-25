@@ -2,6 +2,12 @@
 
 This file tracks all major tracks for the project. Each track has its own detailed plan in its respective folder.
 
+## [ ] Track: costing_valuation_reporting_20261108
+
+- **Description**: Optional costing and valuation semantics, sourced reporting reconciliation and a synthetic newborn-screening allocation example.
+- **Status**: Semantic implementation in review; independent mapping review, further source extraction and runtime qualification remain open.
+- **Link**: [./tracks/costing_valuation_reporting_20261108/](./tracks/costing_valuation_reporting_20261108/)
+
 ## [x] Track: semantic_reconciliation_20261108
 
 - **Description**: Correct reproduced semantic, validation, mapping, packaging and reference-tool defects; reconcile Paignia and current evidence.
@@ -40,7 +46,7 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ## [~] Track: semantic_game_contracts_20261107
 - **Description**: Versioned executable subset and identity-preserving mappings to the existing generic Rust game packages, with negative SHACL and round-trip evidence.
-- **Status**: In Progress; SGC.07 reference-tool labels implemented by the reconciliation track. Seven implementation leaves and both consumer acceptance scopes remain pending.
+- **Status**: In progress. SGC.01 executable profiles and SGC.07 reference-tool labels are implemented. Six leaves and both consumer acceptance scopes remain pending.
 - **Link**: [./tracks/semantic_game_contracts_20261107/](./tracks/semantic_game_contracts_20261107/)
 
 ---
