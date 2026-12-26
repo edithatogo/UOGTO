@@ -1154,3 +1154,11 @@ The active version, historical DOI relationship, release-PR maintenance and
 publication and scientific acceptance requirements are retained. Local full
 validation and fresh hosted qualification are recorded separately; this
 source integration does not constitute a release or external submission.
+
+## 2026-12-26 — Conflict checks after Required Gate
+
+The old direct PR trigger failed before jobs started. Replaced it and the
+wildcard subscription together. The observer contract and workflow lint
+passed locally. On Python 3.15.3, `make validate` passed and `make test`
+reported 545 passes, one skip and 24,721 warnings. No ontology terms,
+fixtures, release settings or scientific acceptance criteria changed.
