@@ -1,3 +1,4 @@
+from urllib.parse import urlparse
 import argparse
 import json
 import re
@@ -460,9 +461,10 @@ def review_queue_entries(references: list[dict]) -> list[dict]:
     for record in references:
         reasons = []
         url = record.get("URL", "")
-        if "wikipedia.org" in url:
+        host = (urlparse(url).hostname or "").lower()
+        if host == "wikipedia.org" or host.endswith(".wikipedia.org"):
             reasons.append("non-scholarly tertiary web reference")
-        if "chatgpt.com" in url or "utm_" in url:
+        if host == "chatgpt.com" or host.endswith(".chatgpt.com") or "utm_" in url:
             reasons.append("generated tracking URL was not fully normalized")
         if record["type"] in {"article", "article-journal", "book"} and not record.get("author"):
             reasons.append("missing author metadata")
