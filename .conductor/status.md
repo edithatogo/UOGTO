@@ -590,3 +590,9 @@ The active version, historical DOI relationship, release-PR maintenance and
 publication and scientific acceptance requirements are retained. Local full
 validation and fresh hosted qualification are recorded separately; this
 source integration does not constitute a release or external submission.
+
+## 2026-12-26 — Read-only conflict observer
+
+The candidate watches completion of `Required Gate` and retains manual,
+scheduled and main-branch checks. The workflow can only read contents and
+pull requests. Confirm receiving runs before treating this as deployed.

@@ -24,3 +24,9 @@ This plan outlines the steps to build skills, tools, workflows, and agent specif
 - [x] Task: Integrate workflows with Conductor and CI/CD
     - [x] Add validation actions or runner triggers in `.github/workflows/maintenance.yml`
     - [x] Perform manual run/validation of the full suite and update `.conductor/runlog.md` and `.conductor/status.md`
+
+## Observer follow-up, 26 December 2026
+
+- [~] Use completion of `Required Gate` to wake the read-only conflict check.
+  Verify an actual job on the proposed commit, then a main-branch run and
+  a named completion after integration.
