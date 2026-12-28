@@ -604,3 +604,10 @@ a preview on the public default branch. Only the owner can request a fresh
 candidate branch by setting `dry_run` to false and `allow_write_branch` to
 true. Use public or synthetic task text. Review the resulting diff and
 normal project checks before merge. No approval or release is delegated.
+
+## 2026-12-28 — Retained privacy reference
+
+The privacy workflow now uses the merged revision of its existing action.
+Its triggers, inputs and permissions are unchanged. The [maintenance preview](https://github.com/edithatogo/UOGTO/actions/runs/52319796396)
+verified the previous caller on the base commit. The new commit needs its
+own hosted checks.
