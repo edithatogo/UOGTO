@@ -1162,3 +1162,15 @@ wildcard subscription together. The observer contract and workflow lint
 passed locally. On Python 3.15.3, `make validate` passed and `make test`
 reported 545 passes, one skip and 24,721 warnings. No ontology terms,
 fixtures, release settings or scientific acceptance criteria changed.
+
+## 2026-12-28 — Manual maintenance proposals
+
+The caller pins the shared workflow and tools to
+`06cbb4d763719f0ef00ea22b519c9f496482b8de`. It checks the Conductor
+registry and diff before and after editing. The hosted Python 3.12 wheel
+hash and registry command passed locally on 3.12.14. The caller passed
+actionlint 1.17.1. With Python 3.15.3, `make validate`, `make test`
+(545 passed, one skipped, 24,721 warnings), `make publishing-metadata`
+and `make registry-links` passed. The hosted preview and Required Gate
+need separate receipts. This work changes no ontology, game, registry
+submission, publication setting or manuscript.
