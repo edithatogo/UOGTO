@@ -1174,3 +1174,13 @@ actionlint 1.17.1. With Python 3.15.3, `make validate`, `make test`
 and `make registry-links` passed. The hosted preview and Required Gate
 need separate receipts. This work changes no ontology, game, registry
 submission, publication setting or manuscript.
+
+## 2026-12-28 — Retained privacy reference
+
+The old reference was outside the current branches and tags of
+`repository-standards`. The merged revision
+`ed8070a3d95364b00d197471378febc46ff1ec87` has the same action, scripts,
+privacy files and lockfile. Reversing the substitution reproduces the
+original workflow. No ontology, SHACL, data, game intake, registry or
+release files changed. The pull request records the checks and remaining
+gates.
