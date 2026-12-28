@@ -596,3 +596,11 @@ source integration does not constitute a release or external submission.
 The candidate watches completion of `Required Gate` and retains manual,
 scheduled and main-branch checks. The workflow can only read contents and
 pull requests. Confirm receiving runs before treating this as deployed.
+
+## 2026-12-28 — Manual maintenance proposals
+
+The conflict observer remains read-only. The new manual caller defaults to
+a preview on the public default branch. Only the owner can request a fresh
+candidate branch by setting `dry_run` to false and `allow_write_branch` to
+true. Use public or synthetic task text. Review the resulting diff and
+normal project checks before merge. No approval or release is delegated.
