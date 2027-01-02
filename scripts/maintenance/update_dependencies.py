@@ -24,7 +24,7 @@ def run_cmd(cmd):
         print(res.stdout)
         return True
     except subprocess.CalledProcessError as e:
-        print(f"Command failed: {cmd}\nExit Code: {e.returncode}\nError: {e.stderr}", file=sys.stderr)
+        print(f"Command failed: {cmd}\nExit Code: {e.returncode}\nOutput: {e.stdout}Error: {e.stderr}", file=sys.stderr)
         return False
     except FileNotFoundError:
         print(f"Executable not found: {cmd[0]}", file=sys.stderr)
