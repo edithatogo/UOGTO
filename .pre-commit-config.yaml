@@ -1,4 +1,13 @@
 repos:
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # v0.17.8
+  hooks:
+  - id: ruff-check
+  - id: ruff-format
+- repo: https://github.com/astral-sh/uv-pre-commit
+  rev: 9c045ec19dc98040ec6b39dc18b1939e9640187a # 0.14.0
+  hooks:
+  - id: uv-lock
 - repo: https://github.com/gitleaks/gitleaks
   rev: v8.30.1
   hooks:
